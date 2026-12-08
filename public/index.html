@@ -4,11 +4,11 @@
 :root{--bg:#03212b;--p1:rgba(255,255,255,.08);--p2:rgba(255,255,255,.04);--ln:rgba(255,255,255,.2);--tq:#22d3c5;--tq2:#7ff0e6;--au:#ffc933;--au2:#ffe27a;--vt:#2ee59d;--tx:#f2fcff;--mu:#a6d9e0;--mu2:#6fb0bb;--rd:#ff8a97;--red:#e63946}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 30% at 20% 4%,rgba(34,211,197,.20),transparent 70%),radial-gradient(ellipse 60% 25% at 90% 38%,rgba(34,211,197,.12),transparent 70%),radial-gradient(ellipse 70% 30% at 10% 80%,rgba(127,240,230,.10),transparent 70%),linear-gradient(180deg,#03212b 0,#05353f 40%,#07505c 100%);background-attachment:fixed;color:var(--tx);font:500 15px/1.25 Barlow,system-ui,sans-serif;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
-main{width:100%;max-width:375px;padding:12px 8px 24px}
-h1{font:italic 800 38px/.95 "Barlow Condensed",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff 0,var(--tq2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+main{width:100%;max-width:460px;padding:12px max(8px,env(safe-area-inset-right)) 24px max(8px,env(safe-area-inset-left))}
+h1{font:italic 800 clamp(30px,10.2vw,46px)/.95 "Barlow Condensed",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff 0,var(--tq2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 #tag{text-align:center;color:var(--au);font:italic 700 17px "Barlow Condensed",sans-serif;letter-spacing:2px;margin:6px 0 2px;text-transform:uppercase}
 .wave{height:14px;margin:2px 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%237ff0e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 14px;opacity:.75}
-#sub{width:max-content;margin:6px auto 10px;background:linear-gradient(180deg,#ffe27a,#ffb703);color:#3a2800;font:italic 800 25px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:5px 20px 4px;border-radius:999px;box-shadow:0 3px 0 #b3760b,0 6px 14px rgba(0,0,0,.3)}
+#sub{width:max-content;max-width:calc(100% - 4px);text-align:center;margin:6px auto 10px;background:linear-gradient(180deg,#ffe27a,#ffb703);color:#3a2800;font:italic 800 clamp(21px,6.8vw,26px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:5px clamp(12px,5vw,20px) 4px;border-radius:999px;box-shadow:0 3px 0 #b3760b,0 6px 14px rgba(0,0,0,.3)}
 #info{margin:0 0 10px;padding:7px 10px;text-align:center;background:var(--p1);border:1px solid rgba(34,211,197,.55);border-radius:14px;line-height:1.3}
 #info b{display:block;color:var(--tq2);font-weight:700;font-size:17px}
 #info span{display:block;color:var(--tx);font-size:15px}
@@ -28,10 +28,6 @@ h1{font:italic 800 38px/.95 "Barlow Condensed",Impact,sans-serif;text-align:cent
 .r .c{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .r .n{font:italic 800 20px "Barlow Condensed",sans-serif;white-space:nowrap;color:var(--tq2)}.r .up{color:var(--vt);font-weight:700}.r .dn{color:var(--rd);font-weight:700}.r .eq{color:var(--mu)}.r .mb{color:#e3f7fa}
 .r b{font:italic 800 21px "Barlow Condensed",sans-serif;color:var(--au2)}
-.r.p1{border-left-color:#ffc933;background:linear-gradient(90deg,rgba(255,201,51,.36),var(--p1) 75%)}
-.r.p2{border-left-color:#d7e6ee;background:linear-gradient(90deg,rgba(215,230,238,.28),var(--p1) 75%)}
-.r.p3{border-left-color:#e08a45;background:linear-gradient(90deg,rgba(224,138,69,.32),var(--p1) 75%)}
-.r.p1 .n,.r.p2 .n,.r.p3 .n{font-size:20px}
 #st{color:var(--mu);font-size:15px;margin-top:10px;line-height:1.3}.warn{color:var(--au2)}
 small{display:block;color:var(--mu2);font-size:15px;margin-top:8px;line-height:1.3}
 h2{font:italic 800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;margin:16px 0 6px;color:var(--tq2)}
@@ -66,6 +62,7 @@ footer .ln{margin-bottom:14px}
 #czp .bt{display:flex;gap:4px;margin-top:8px}#czp .bt button{flex:1;padding:6px 2px;border:0;border-radius:999px;background:var(--p1);color:#e3f7fa;font:600 15px Barlow}
 #czm{margin-top:8px;word-break:break-word}
 body.shot h2,body.shot #legend,body.shot #tl,body.shot #st,body.shot small,body.shot #sorts,body.shot #cz,body.shot #det{display:none}
+@media(max-width:340px){.bar button,#sorts button{font-size:14px}.r{padding:4px 4px}}
 </style></head><body><main>
 <h1>Menhir Swim Cup</h1><div id="tag">🏊 Résultats en direct · 2027</div><div class="wave"></div><div id="sub">…</div><div id="info" hidden></div>
 <div class="bar" id="mt"></div>
@@ -447,10 +444,10 @@ function renderGeneral(){
   const L=[...clubs.values()];
   L.forEach(c=>{c.sig=ns.reduce((a,n)=>a+(c.b[n]||0),0); c.tot=ns.reduce((a,n)=>a+(M[n].res?((M[n].res.clubs.find(x=>x.key===c.key)||{}).tot||0):0),0)});
   L.sort((a,b)=>b.sig-a.sig||(order[a.key]-order[b.key]));
-  const cols="26px minmax(0,1fr) "+ns.map(()=>"26px").join(" ")+" 40px";
+  const cols="24px minmax(60px,1fr) repeat("+ns.length+",minmax(18px,26px)) minmax(34px,40px)";
   $("hdr").style.setProperty("--cols",cols);
   $("th").innerHTML=`<span>#</span><span>Club</span>`+ns.map(n=>`<span>M${n}</span>`).join("")+`<span>Σ</span>`;
-  $("rows").innerHTML=L.map((c,i)=>`<div class="r ${i<3&&c.sig>0?"p"+(i+1):""}"><span class="n">${i<3&&c.sig>0?["🥇","🥈","🥉"][i]:i+1}</span><span class="c">${esc(c.club)}</span>${ns.map(n=>`<span class="mb">${c.b[n]==null?"…":c.b[n]}</span>`).join("")}<b>${c.sig}</b></div>`).join("")||`<div class="r"><span></span><span class="c">Chargement…</span></div>`;
+  $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span>${ns.map(n=>`<span class="mb">${c.b[n]==null?"…":c.b[n]}</span>`).join("")}<b>${c.sig}</b></div>`).join("")||`<div class="r"><span></span><span class="c">Chargement…</span></div>`;
   const load=ns.map(n=>`M${n} ${M[n].res?(M[n].final?"✔":"⟳"):"…"}`).join(" · ");
   $("st").innerHTML=`${esc(load)}<br>Σ = total des points de classement des manches (M = points de classement de chaque manche).`;
 }
@@ -458,7 +455,7 @@ function renderManche(n){
   const m=M[n], res=m.res, catSel=CATSEL;
   $("sorts").style.display=""; $("detw").style.display=""; $("tlw").style.display="";
   const isT=catSel==="T";
-  $("hdr").style.setProperty("--cols",isT?"44px minmax(0,1fr) 52px 34px 44px":"26px minmax(0,1fr) 70px");
+  $("hdr").style.setProperty("--cols",isT?"34px minmax(0,1fr) minmax(44px,52px) minmax(30px,34px) minmax(34px,44px)":"26px minmax(0,1fr) 70px");
   $("sorts").style.display=isT?"":"none";
   $("sorts").innerHTML=`<button class="${SORT==="manche"?"on":""}" data-s="manche">En direct</button><button class="${SORT==="saison"?"on":""}" data-s="saison">Saison</button>`;
   $("sorts").querySelectorAll("button").forEach(b=>b.onclick=()=>{SORT=b.dataset.s;ls("sort",SORT);render()});
@@ -486,10 +483,10 @@ function renderManche(n){
   const empty=`<div class="r"><span></span><span class="c">${m.code?"Chargement…":"Pas de code pour cette manche"}</span></div>`;
   if(isT){
     $("th").innerHTML=`<span>#</span><span>Club</span><span>${sais?"Places":"Pts"}</span><span>Bar.</span><span>Σ</span>`;
-    $("rows").innerHTML=L.map((c,i)=>`<div class="r ${i<3&&c.tot>0?"p"+(i+1):""}"><span class="n">${i<3&&c.tot>0?["🥇","🥈","🥉"][i]:i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
+    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
   }else{
     $("th").innerHTML=`<span>#</span><span>Club</span><span>Pts</span>`;
-    $("rows").innerHTML=L.map((c,i)=>`<div class="r ${i===0&&c.sc[catSel]>0?"p1":""}"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span><b>${c.sc[catSel]||0}</b></div>`).join("")||empty;
+    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span><b>${c.sc[catSel]||0}</b></div>`).join("")||empty;
   }
   const nc=res&&res.nc.length?` · <b class="warn">Relais non conforme${res.nc.length>1?"s":""} : ${esc(res.nc.join(" ; "))}</b>`:"";
   const unv=res&&res.unv?` · <b class="warn">${res.unv} relais non vérifié${res.unv>1?"s":""} (voir détail)</b>`:"";
