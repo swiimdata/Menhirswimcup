@@ -89,9 +89,9 @@ const BAREME=[12,10,8,7,6,5,4,3,2,1];
    Un relais = manche + club + épreuve + temps. Exemple : {m:1,club:"AURAY NATATION",ep:"10X50 NL",t:"04:56.30"}  (sans t : tous les relais du club dans cette épreuve) */
 const EXCL=[];
 /* Règles de composition des relais (par manche et épreuve) : par = parité F/G ; u13 = mini de nageurs U13 ; a14 = mini de 14 ans et + ; a11 = mini de 11 ans et moins ; a1213 = mini de 12-13 ans */
-const RULES={1:{"4X100 NL":{par:1},"4X100 4N":{par:1},"10X50 NL":{par:1}},2:{},
- 3:{"10X50 NL":{par:1,u13:2}},4:{"10X50 NL":{par:1,u13:2}},5:{"10X50 NL":{par:1,u13:2}},
- 6:{"4X100 NL":{par:1,a11:2,a1213:2},"4X100 4N":{par:1},"10X100 NL":{par:1,u13:2,a14:8}}};
+const RULES={1:{"4X100 NL":{par:1},"4X100 4N":{par:1},"10X50 NL":{par:1}},
+ 2:{"10X50 NL":{par:1,u13:2}},3:{"10X50 NL":{par:1,u13:2}},4:{"10X50 NL":{par:1,u13:2}},5:{"10X50 NL":{par:1,u13:2}},
+ 6:{"4X100 NL":{par:1,a11:2,a1213:2},"4X100 4N":{par:1,a14:4},"10X100 NL":{par:1,a1213:2,a14:8}}};
 const TG={1:["4X100 NL","4X100 4N","10X50 NL"],2:["50 NL","400 NL","200 4N","10X50 NL"],3:["50 PAP","50 NL","50 DOS","50 BRA","10X50 NL"],4:["100 NL","100 DOS","100 PAP","100 BRA","10X50 NL"],5:["200 PAP","200 DOS","200 BRA","200 NL","10X50 NL"],6:["4X100 NL","4X100 4N","10X100 NL"]};
 const nz=x=>String(x==null?"":x).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim().toUpperCase();
 const CATS=[["U13F","U13 filles"],["U13M","U13 gars"],["14F","14 ans et + filles"],["14M","14 ans et + gars"],["REL","Relais"]];
