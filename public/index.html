@@ -206,7 +206,7 @@ let CATSEL="T", SORT=ls("sort")||"manche", SEL=null, PICKED=false;
 const ALL=UP.get("all")==="1";
 const OPEN={}, OPENC={};
 const M={};
-for(let n=1;n<=NM;n++)M[n]={n,code:"",EV:{},YR:new Date().getFullYear(),res:null,PL:[],info:null,EVX:{},SXMAP:{},final:false,cyc:0,errs:[],lastOk:"",prevCount:-1,loaded:false,busy:false};
+for(let n=1;n<=NM;n++)M[n]={n,code:"",EV:{},YR:new Date().getFullYear(),res:null,PL:[],info:null,EVX:{},SXMAP:{},final:false,cyc:0,errs:[],lastOk:"",stOk:false,prevCount:-1,loaded:false,busy:false};
 
 /* ---------- réseau ---------- */
 async function G(u){
@@ -350,6 +350,21 @@ async function loadEvent(m,ev){
   const h=await G(urlR(m,"&go=epreuve&epreuve="+ev.id));
   ev.rows=parseEvent(h,ev,m.YR); ev.t=Date.now(); ev.n=ev.rows.length;
 }
+/* Page "structure" LiveFFN : liste des clubs -> page club -> nageurs (classe resStructureIndividu1 = gars/bleu, 2 = filles/rouge) */
+async function loadStructure(m){
+  const d0=doc(await G(urlR(m,"&go=detail&action=structure")));
+  const ids=[...new Set([...d0.querySelectorAll("a")].map(a=>(a.getAttribute("href")||"").match(/structure=(\d+)/)).filter(Boolean).map(x=>x[1]))];
+  if(!ids.length)throw new Error("structure : aucun club");
+  const mp=m.SXMAP=m.SXMAP||{}; let n=0, i=0;
+  const w=async()=>{while(i<ids.length){const id=ids[i++];
+    try{const d=doc(await G(urlR(m,"&go=detail&action=structure&structure="+id)));
+      d.querySelectorAll("td.resStructureIndividu1,td.resStructureIndividu2").forEach(td=>{
+        const t=td.textContent.replace(/\s+/g," ").trim(), y=t.match(/^(.+?)\s*\(?((?:19|20)\d\d)\)?(?!\d)/); if(!y)return;
+        mp[swKey(y[1].trim(),+y[2])]=td.className.indexOf("Individu2")>=0?"F":"M"; n++});
+    }catch(e){m.errs.push("structure "+id+" : "+e.message)}}};
+  await Promise.all(Array.from({length:4},w));
+  if(n>0){m.stOk=true;m.stN=n}
+}
 async function pool(m,list,k){
   let i=0; const w=async()=>{while(i<list.length){const e=list[i++];try{await loadEvent(m,e)}catch(x){m.errs.push(e.label+" : "+x.message)}}};
   await Promise.all(Array.from({length:k},w));
@@ -397,7 +412,8 @@ async function refreshManche(m,full){
     const last=all.filter(e=>e.n>0).slice(-4);
     const todo=(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id);
     const needSx=Object.values(RULES[m.n]||{}).some(r=>r.par);
-    const ex=needSx?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // courses individuelles : sert à retrouver le sexe des nageurs de relais
+    if(needSx&&(doFull||!m.stOk)){try{await loadStructure(m)}catch(e){m.errs.push(e.message)}}
+    const ex=needSx&&!m.stOk?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // secours : si la page structure est illisible, le sexe vient des courses individuelles Dames/Messieurs
     await pool(m,todo.concat(ex),5);
     m.cyc++; m.loaded=true; m.lastOk=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     computeM(m);
@@ -413,7 +429,7 @@ async function refreshManche(m,full){
 }
 function applyCodes(){
   const c=codes();
-  for(let n=1;n<=NM;n++){const m=M[n]; if(m.code!==c[n]){Object.assign(m,{code:c[n],EV:{},EVX:{},SXMAP:{},PL:[],res:null,final:false,cyc:0,loaded:false,prevCount:-1,errs:[]}); if(m.code)restoreCache(m)}}
+  for(let n=1;n<=NM;n++){const m=M[n]; if(m.code!==c[n]){Object.assign(m,{code:c[n],stOk:false,EV:{},EVX:{},SXMAP:{},PL:[],res:null,final:false,cyc:0,loaded:false,prevCount:-1,errs:[]}); if(m.code)restoreCache(m)}}
 }
 
 /* ---------- affichage ---------- */
