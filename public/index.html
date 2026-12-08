@@ -82,7 +82,7 @@ const CFG={"CLUBS":["AURAY NATATION","BAUD NATATION","CAUDAN NATATION","EN PONTI
 /*CORE*/
 /* ===== Règlement Menhir Swim Cup ===== */
 const TOP_EPREUVE=3;        // 3 meilleures performances par club, par épreuve et par catégorie
-const TOP_RELAIS=3;         // relais : nb d'équipes retenues par club et par épreuve (1 = seulement la meilleure)
+const TOP_RELAIS=1;         // relais : nb d'équipes retenues par club et par épreuve (1 = seulement la meilleure)
 const AGE_U13_MAX=13;       // U13 = année de la compétition - année de naissance <= 13 (nés 2013-2014 en 2026 l'an dernier) ; 14 ans et + au-delà
 const ANNEE_REF=0;          // 0 = année de l'édition déduite de la date de la manche (sept. à déc. -> année suivante) ; sinon forcer ex. 2027
 const BAREME=[12,10,8,7,6,5,4,3,2,1];
@@ -186,7 +186,8 @@ function computeManche(rows,cfg){
     out.push({key,club:cl.disp,sc,tot,det});
   }
   out.sort((a,b)=>b.tot-a.tot);               // tri stable
-  out.forEach((o,i)=>{o.rang=i+1; o.bar=(o.tot>0&&i<BAREME.length)?BAREME[i]:0});
+  const any=out.some(o=>o.tot>0);                                         // classement de manche : ex-aequo = même rang et même barème (comme l'Excel)
+  out.forEach(o=>{const r=1+out.filter(x=>x.tot>o.tot).length; o.rang=r; o.ex=out.filter(x=>x.tot===o.tot).length>1&&any; o.rx=r+(o.ex?"ex":""); o.bar=(any&&r<=BAREME.length)?BAREME[r-1]:0});
   return {clubs:out,hors:[...hors.values()],nc,unv,nbIgn};
 }
 /*ENDCORE*/
@@ -306,6 +307,8 @@ function parseRelayLine(txt){
   if(!club)return null;
   return {club,t:mt[1],pts:+pm[1]};
 }
+/* texte de la ligne équipe situé entre le temps final et les points : le 1er nageur peut s'y trouver */
+function preTxt(t){const mt=t.match(RXT),pm=t.match(/(\d+)\s*pts/); if(!mt||!pm||pm.index<=mt.index)return ""; return t.slice(mt.index+mt[1].length,pm.index)}
 function parseEvent(h,ev,yr){
   const d=doc(h), rows=[]; ev.cand=0; ev.bad=[]; ev.rk={};
   if(!ev.sx){ev.sx=sexeDe(d.body.textContent.slice(0,2000))}
@@ -331,7 +334,7 @@ function parseEvent(h,ev,yr){
       const m=parseRelayLine(o.t);
       if(!m){if(ev.bad.length<3)ev.bad.push(o.t.slice(0,140));continue}
       const k=m.club+"|"+m.t+"|"+m.pts+"|"+cur; if(seenK.has(k)){lastTeam=null;continue} seenK.add(k);
-      lastTeam={ep:ev.ep,rel:true,nom:m.club,an:0,sx:ev.sx,club:m.club,yr:yr,pts:m.pts,t:m.t,rd:cur,sw:null,_tail:o.t.replace(/^.*?\d+\s*pts/,""),extra:""};
+      lastTeam={ep:ev.ep,rel:true,nom:m.club,an:0,sx:ev.sx,club:m.club,yr:yr,pts:m.pts,t:m.t,rd:cur,sw:null,_tail:preTxt(o.t)+" "+o.t.replace(/^.*?\d+\s*pts/,""),extra:""};
       rows.push(lastTeam);
       ev.rk[cur]=(ev.rk[cur]||0)+1;
       continue;
@@ -505,7 +508,7 @@ function renderManche(n){
   const empty=`<div class="r"><span></span><span class="c">${m.code?"Chargement…":"Pas de code pour cette manche"}</span></div>`;
   if(isT){
     $("th").innerHTML=`<span>#</span><span>Club</span><span>${sais?"Places":"Pts"}</span><span>Bar.</span><span>Σ</span>`;
-    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
+    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${(!sais&&c.rx)||i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
   }else{
     $("th").innerHTML=`<span>#</span><span>Club</span><span>Pts</span>`;
     $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span><b>${c.sc[catSel]||0}</b></div>`).join("")||empty;
