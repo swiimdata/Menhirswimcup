@@ -11,3 +11,5 @@ Dans `public/index.html`, tableau `const EXCL=[]` : ajouter `{m:1,club:"AURAY NA
 
 ## Règles
 Voir `RULES` (composition des relais) et `TG` (épreuves retenues par manche) dans `public/index.html`.
+
+Déploiement automatique : chaque commit sur main redéploie le site.
