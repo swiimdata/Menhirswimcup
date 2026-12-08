@@ -1,71 +1,73 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Menhir Swim Cup</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06281c;--p1:rgba(255,255,255,.09);--p2:rgba(255,255,255,.05);--ln:rgba(255,255,255,.2);--au:#ffc933;--au2:#ffe27a;--vt:#2ee59d;--lime:#c4ff3d;--pk:#ff4fa3;--tx:#fffdf2;--mu:#b0dcc8;--mu2:#7fb9a0;--rd:#ff7a8a}
+:root{--bg:#03212b;--p1:rgba(255,255,255,.08);--p2:rgba(255,255,255,.04);--ln:rgba(255,255,255,.2);--tq:#22d3c5;--tq2:#7ff0e6;--au:#ffc933;--au2:#ffe27a;--vt:#2ee59d;--tx:#f2fcff;--mu:#a6d9e0;--mu2:#6fb0bb;--rd:#ff8a97;--red:#e63946}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% -8%,#12875a 0,transparent 55%),radial-gradient(circle at 8% 14%,rgba(255,79,163,.55) 0 5px,transparent 6px),radial-gradient(circle at 93% 9%,rgba(196,255,61,.6) 0 4px,transparent 5px),radial-gradient(circle at 80% 26%,rgba(255,201,51,.55) 0 5px,transparent 6px),radial-gradient(circle at 14% 38%,rgba(46,229,157,.5) 0 4px,transparent 5px),radial-gradient(circle at 90% 52%,rgba(255,79,163,.45) 0 5px,transparent 6px),radial-gradient(circle at 6% 66%,rgba(255,201,51,.5) 0 4px,transparent 5px),radial-gradient(circle at 94% 80%,rgba(196,255,61,.5) 0 5px,transparent 6px);background-attachment:fixed;color:var(--tx);font:500 15px/1.25 Fredoka,system-ui,sans-serif;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 30% at 20% 4%,rgba(34,211,197,.20),transparent 70%),radial-gradient(ellipse 60% 25% at 90% 38%,rgba(34,211,197,.12),transparent 70%),radial-gradient(ellipse 70% 30% at 10% 80%,rgba(127,240,230,.10),transparent 70%),linear-gradient(180deg,#03212b 0,#05353f 40%,#07505c 100%);background-attachment:fixed;color:var(--tx);font:500 15px/1.25 Barlow,system-ui,sans-serif;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
 main{width:100%;max-width:375px;padding:12px 8px 24px}
-h1{font:400 36px/1 "Lilita One",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(180deg,#fff2a8 0,#ffc933 55%,#ff9f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 3px 0 #b3560b) drop-shadow(0 6px 8px rgba(0,0,0,.35));transform:rotate(-2deg);margin-top:2px}
-#tag{text-align:center;color:var(--lime);font-weight:700;font-size:15px;letter-spacing:1.5px;margin:7px 0 2px;text-transform:uppercase}
-#sub{width:max-content;margin:6px auto 10px;background:linear-gradient(90deg,var(--pk),#ff8a3d);color:#fff;font:400 22px/1 "Lilita One",sans-serif;padding:6px 18px;border-radius:999px;box-shadow:0 4px 0 #a3205f,0 8px 14px rgba(0,0,0,.3);transform:rotate(1.5deg)}
-#info{margin:0 0 10px;padding:7px 10px;text-align:center;background:var(--p1);border:2px dashed var(--au);border-radius:16px;line-height:1.3}
-#info b{display:block;color:var(--lime);font-weight:700;font-size:17px}
+h1{font:italic 800 38px/.95 "Barlow Condensed",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff 0,var(--tq2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+#tag{text-align:center;color:var(--au);font:italic 700 17px "Barlow Condensed",sans-serif;letter-spacing:2px;margin:6px 0 2px;text-transform:uppercase}
+.wave{height:14px;margin:2px 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%237ff0e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 14px;opacity:.75}
+#sub{width:max-content;margin:6px auto 10px;background:linear-gradient(180deg,#ffe27a,#ffb703);color:#3a2800;font:italic 800 25px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:5px 20px 4px;border-radius:999px;box-shadow:0 3px 0 #b3760b,0 6px 14px rgba(0,0,0,.3)}
+#info{margin:0 0 10px;padding:7px 10px;text-align:center;background:var(--p1);border:1px solid rgba(34,211,197,.55);border-radius:14px;line-height:1.3}
+#info b{display:block;color:var(--tq2);font-weight:700;font-size:17px}
 #info span{display:block;color:var(--tx);font-size:15px}
 .bar{display:flex;gap:4px;margin-bottom:8px}
-.bar button{flex:1;padding:7px 2px;border:1px solid var(--ln);border-radius:999px;background:var(--p1);color:#e6f6ee;font:600 15px Fredoka,sans-serif}
-.bar button.on{color:#2a1b00;border-color:transparent}
-#mt button.on{background:linear-gradient(180deg,#ffe27a,#ffb703);box-shadow:0 3px 0 #b3560b}#mt button.g{flex:2}#mt button.g.on{background:linear-gradient(180deg,#ff8ec3,var(--pk));color:#fff;box-shadow:0 3px 0 #a3205f}#mt button[disabled]{opacity:.3}
+.bar button{flex:1;padding:7px 2px;border:1px solid var(--ln);border-radius:999px;background:var(--p1);color:#e3f7fa;font:600 15px Barlow,sans-serif}
+.bar button.on{color:#3a2800;border-color:transparent}
+#mt button.on{background:linear-gradient(180deg,#ffe27a,#ffb703);box-shadow:0 3px 0 #b3760b}#mt button.g{flex:2}#mt button.g.on{background:linear-gradient(180deg,var(--tq2),var(--tq));color:#033b3a;box-shadow:0 3px 0 #0e8a82}#mt button[disabled]{opacity:.35}
 #sorts{display:flex;gap:4px;margin-bottom:8px}
-#sorts button{flex:1;padding:5px;border:1px solid var(--ln);border-radius:999px;background:none;color:var(--mu);font:600 15px Fredoka}
-#sorts button.on{background:var(--lime);color:#143300;border-color:var(--lime)}
-#hdr::before{content:"";display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--au),var(--pk),var(--lime),var(--vt))}
+#sorts button{flex:1;padding:5px;border:1px solid var(--ln);border-radius:999px;background:none;color:var(--mu);font:600 15px Barlow}
+#sorts button.on{background:var(--tq);color:#033b3a;border-color:var(--tq)}
+.rope,#hdr::before,footer .ln{content:"";display:block;height:10px;background:radial-gradient(circle at 7px 5px,var(--red) 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,radial-gradient(circle at 21px 5px,#fff 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 1px no-repeat}
+#hdr::before{margin-bottom:4px}
 #th,.r{display:grid;grid-template-columns:var(--cols,44px minmax(0,1fr) 52px 34px 44px);gap:2px;align-items:center;padding:4px 6px;font-size:15px}
-#th{color:var(--lime);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.r{height:33px;margin-bottom:3px;border-radius:12px;background:var(--p1);border:1px solid rgba(255,255,255,.08)}
+#th{color:var(--tq2);font:italic 700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px}
+.r{height:33px;margin-bottom:3px;border-radius:10px;background:var(--p1);border:1px solid rgba(255,255,255,.07);border-left:5px solid transparent}
 #th span:nth-child(n+3),.r span:nth-child(n+3),.r b{text-align:right}
 .r .c{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.r .n{font-weight:700;white-space:nowrap}.r .up{color:var(--lime);font-weight:700}.r .dn{color:var(--rd);font-weight:700}.r .eq{color:var(--mu)}.r .mb{color:#e6f6ee}
-.r b{font-weight:700;color:var(--au2);font-size:17px}
-.r.p1{background:linear-gradient(90deg,#ffe27a,#ffb703);color:#2a1b00;border-color:#fff2a8;box-shadow:0 3px 0 #b3560b}
-.r.p2{background:linear-gradient(90deg,#f1f5f8,#aebbc4);color:#1c2a33;border-color:#fff;box-shadow:0 3px 0 #6f7f8a}
-.r.p3{background:linear-gradient(90deg,#ffc592,#d9833f);color:#2b1300;border-color:#ffd9b5;box-shadow:0 3px 0 #8a4b17}
-.r.p1 b,.r.p2 b,.r.p3 b,.r.p1 .mb,.r.p2 .mb,.r.p3 .mb,.r.p1 .eq,.r.p2 .eq,.r.p3 .eq{color:inherit}
+.r .n{font:italic 800 20px "Barlow Condensed",sans-serif;white-space:nowrap;color:var(--tq2)}.r .up{color:var(--vt);font-weight:700}.r .dn{color:var(--rd);font-weight:700}.r .eq{color:var(--mu)}.r .mb{color:#e3f7fa}
+.r b{font:italic 800 21px "Barlow Condensed",sans-serif;color:var(--au2)}
+.r.p1{border-left-color:#ffc933;background:linear-gradient(90deg,rgba(255,201,51,.36),var(--p1) 75%)}
+.r.p2{border-left-color:#d7e6ee;background:linear-gradient(90deg,rgba(215,230,238,.28),var(--p1) 75%)}
+.r.p3{border-left-color:#e08a45;background:linear-gradient(90deg,rgba(224,138,69,.32),var(--p1) 75%)}
+.r.p1 .n,.r.p2 .n,.r.p3 .n{font-size:20px}
 #st{color:var(--mu);font-size:15px;margin-top:10px;line-height:1.3}.warn{color:var(--au2)}
 small{display:block;color:var(--mu2);font-size:15px;margin-top:8px;line-height:1.3}
-h2{font:400 21px "Lilita One",sans-serif;margin:16px 0 6px;color:var(--lime);letter-spacing:.5px}
-#legend{margin-bottom:8px;color:#e6f6ee}
-.big{font-size:17px}.big b{font:400 30px "Lilita One";color:var(--au)}
+h2{font:italic 800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;margin:16px 0 6px;color:var(--tq2)}
+#legend{margin-bottom:8px;color:#e3f7fa}
+.big{font-size:17px}.big b{font:italic 800 32px "Barlow Condensed";color:var(--au)}
 .ret{color:var(--mu);font-size:15px;margin-bottom:6px;line-height:1.3}
-.pg{height:10px;border-radius:5px;background:var(--p1);margin-top:4px;overflow:hidden}.pg i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--lime),var(--au),var(--pk))}
+.pg{height:10px;border-radius:5px;background:var(--p1);margin-top:4px;overflow:hidden}.pg i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--tq),var(--vt),var(--au))}
 .gp{margin-bottom:6px}
-.gh2{display:flex;justify-content:space-between;background:var(--p1);border-left:5px solid var(--pk);border-radius:10px;padding:7px 8px;font-weight:600;font-size:15px;cursor:pointer}
-.gh2.fin{border-color:var(--lime);color:var(--mu)}
+.gh2{display:flex;justify-content:space-between;background:var(--p1);border-left:5px solid var(--tq);border-radius:10px;padding:7px 8px;font-weight:600;font-size:15px;cursor:pointer}
+.gh2.fin{border-color:var(--vt);color:var(--mu)}
 .tv{display:grid;grid-template-columns:48px 1fr;gap:6px;padding:4px 4px;font-size:15px;border-bottom:1px solid var(--p1)}
 .tv .m{color:var(--mu)}.tv .l{font-weight:600;display:flex;flex-direction:column}
 small2{display:block;font-weight:400;font-size:15px}
-.tv.ok small2{color:var(--lime)}.tv.nx{background:rgba(255,201,51,.16);border-radius:8px}.tv.nx small2{color:var(--au2);font-weight:600}.tv.fu .l{color:var(--mu)}.tv.fu small2{color:var(--mu2)}.tv.bad small2{color:var(--rd);font-weight:600}
+.tv.ok small2{color:var(--vt)}.tv.nx{background:rgba(255,201,51,.15);border-radius:8px}.tv.nx small2{color:var(--au2);font-weight:600}.tv.fu .l{color:var(--mu)}.tv.fu small2{color:var(--mu2)}.tv.bad small2{color:var(--rd);font-weight:700}
 #diag{color:var(--mu);font-size:15px;margin-top:6px;word-break:break-word}
 #det{margin-bottom:6px}.dc{margin-bottom:6px}
 .dh{display:flex;justify-content:space-between;gap:6px;background:var(--p1);border-left:5px solid var(--au);border-radius:10px;padding:7px 8px;font-weight:600;font-size:15px;cursor:pointer}
 .dh span:last-child{white-space:nowrap;color:var(--au2)}.dh span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dk{margin:6px 0 2px;padding:0 4px;display:flex;justify-content:space-between;color:var(--lime);font-weight:700;font-size:15px}
+.dk{margin:6px 0 2px;padding:0 4px;display:flex;justify-content:space-between;color:var(--tq2);font-weight:700;font-size:15px}
 .pf{display:grid;grid-template-columns:20px 1fr auto;gap:4px;padding:3px 4px;border-bottom:1px solid var(--p1);font-size:15px}
 .pf .k{color:var(--mu2)}.pf .nm{font-weight:600}.pf .ep{display:block;color:var(--mu);font-weight:400}.pf .pp{font-weight:700;text-align:right;color:var(--au2)}
 footer{margin-top:22px;text-align:left;padding-bottom:64px}
-footer .ln{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--au),var(--pk),var(--lime));margin-bottom:14px}
+footer .ln{margin-bottom:14px}
 .pw{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .pw span{font-size:15px;color:var(--mu2);letter-spacing:1.5px;text-transform:uppercase}
-.pw b{white-space:nowrap;font:400 26px/1 "Lilita One",Impact,sans-serif;letter-spacing:.8px;color:var(--tx)}
+.pw b{white-space:nowrap;font:italic 800 28px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:1px;color:var(--tx)}
 .pw em{font-style:normal;color:var(--au)}
 #cz{margin-top:26px}#czb{color:rgba(255,255,255,.14);cursor:pointer;font-size:15px;user-select:none}
 #czp{margin-top:8px;color:var(--mu);font-size:15px}
-#czp label{display:flex;align-items:center;gap:8px;margin:4px 0}#czp label{color:#e6f6ee}
-#czp input{flex:1;min-width:0;background:var(--p1);border:1px solid var(--ln);border-radius:8px;color:#fff;font:15px Fredoka;padding:5px 8px}
-#czp .bt{display:flex;gap:4px;margin-top:8px}#czp .bt button{flex:1;padding:6px 2px;border:0;border-radius:999px;background:var(--p1);color:#e6f6ee;font:600 15px Fredoka}
+#czp label{display:flex;align-items:center;gap:8px;margin:4px 0}#czp label{color:#e3f7fa}
+#czp input{flex:1;min-width:0;background:var(--p1);border:1px solid var(--ln);border-radius:8px;color:#fff;font:15px Barlow;padding:5px 8px}
+#czp .bt{display:flex;gap:4px;margin-top:8px}#czp .bt button{flex:1;padding:6px 2px;border:0;border-radius:999px;background:var(--p1);color:#e3f7fa;font:600 15px Barlow}
 #czm{margin-top:8px;word-break:break-word}
 body.shot h2,body.shot #legend,body.shot #tl,body.shot #st,body.shot small,body.shot #sorts,body.shot #cz,body.shot #det{display:none}
 </style></head><body><main>
-<h1>Menhir Swim Cup</h1><div id="tag">🏊 Résultats en direct · 2027 ⚡</div><div id="sub">…</div><div id="info" hidden></div>
+<h1>Menhir Swim Cup</h1><div id="tag">🏊 Résultats en direct · 2027</div><div class="wave"></div><div id="sub">…</div><div id="info" hidden></div>
 <div class="bar" id="mt"></div>
 <div class="bar" id="tabs"></div><div id="sorts"></div>
 <div id="hdr"><div id="th"></div><div id="rows"></div></div>
