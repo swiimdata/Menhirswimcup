@@ -119,18 +119,23 @@ function parseSwimmers(txt){
 function checkRelay(rule,sw,mp,yr,ep){
   if(!rule)return {v:"ok"};
   const legs=+((String(ep).match(/^(\d+)X/)||[0,0])[1]);
-  if(!sw||!sw.length)return {v:"?",why:"composition non lue"};
-  if(legs&&sw.length!==legs)return {v:"?",why:sw.length+"/"+legs+" nageurs lus"};
+  // on ignore le texte parasite (dates, pied de page…) lu comme nageur : âge plausible 5-90 ans, et au plus "legs" nageurs (ils suivent la ligne de l'équipe)
+  sw=(sw||[]).filter(s=>{const a=yr-s.an;return a>=5&&a<=90});
+  if(legs&&sw.length>legs)sw=sw.slice(0,legs);
+  if(!sw.length)return {v:"?",why:"composition non lue"};
+  const miss=legs?Math.max(0,legs-sw.length):0;
   let F=0,G=0,U=0,u13=0,u11=0,a1213=0,a14=0;
   sw.forEach(s=>{const sx=mp[swKey(s.n,s.an)]; if(sx==="F")F++;else if(sx==="M")G++;else U++;
     const age=yr-s.an; if(age<=AGE_U13_MAX)u13++; if(age<=11)u11++; else if(age<=13)a1213++; else a14++;});
-  const bad=[], half=sw.length/2;
+  const bad=[], half=(legs||sw.length)/2;
+  // une infraction est certaine même si la composition est incomplète (nageurs manquants / sexe inconnu)
   if(rule.par&&(F>half||G>half))bad.push(F+"F/"+G+"G");
-  if(rule.u13&&u13<rule.u13)bad.push("U13 "+u13+"/"+rule.u13);
-  if(rule.a14&&a14<rule.a14)bad.push("14+ "+a14+"/"+rule.a14);
-  if(rule.a11&&u11<rule.a11)bad.push("≤11 ans "+u11+"/"+rule.a11);
-  if(rule.a1213&&a1213<rule.a1213)bad.push("12-13 ans "+a1213+"/"+rule.a1213);
+  if(rule.u13&&u13+miss<rule.u13)bad.push("U13 "+u13+"/"+rule.u13);
+  if(rule.a14&&a14+miss<rule.a14)bad.push("14+ "+a14+"/"+rule.a14);
+  if(rule.a11&&u11+miss<rule.a11)bad.push("≤11 ans "+u11+"/"+rule.a11);
+  if(rule.a1213&&a1213+miss<rule.a1213)bad.push("12-13 ans "+a1213+"/"+rule.a1213);
   if(bad.length)return {v:"ko",why:bad.join(", ")};
+  if(miss)return {v:"?",why:sw.length+"/"+legs+" nageurs lus"};
   if(rule.par&&U>0)return {v:"?",why:U+" sexe(s) inconnu(s)"};
   return {v:"ok"};
 }
@@ -353,7 +358,7 @@ async function pool(m,list,k){
 /* ---------- calcul + cache ---------- */
 function computeM(m){
   const rows=[]; Object.values(m.EV).forEach(e=>e.rows.forEach(r=>rows.push(r)));
-  const mp=m.SXMAP=m.SXMAP||{};
+  const mp=m.SXMAP=m.SXMAP||{}; for(let k=1;k<=NM;k++)if(M[k]!==m&&M[k].SXMAP)for(const q in M[k].SXMAP)if(!(q in mp))mp[q]=M[k].SXMAP[q];
   rows.concat(...Object.values(m.EVX).map(e=>e.rows)).forEach(r=>{if(!r.rel&&(r.sx==="F"||r.sx==="M"))mp[swKey(r.nom,r.an)]=r.sx});
   rows.forEach(r=>{if(r.rel)r.chk=checkRelay((RULES[m.n]||{})[r.ep],r.sw,mp,m.YR,r.ep)});
   m.res=computeManche(rows,{clubs:CFG.CLUBS,order:TG[m.n]||[],all:ALL,excl:EXCL.filter(x=>x.m===m.n)}); m.res.nbRes=rows.length;
