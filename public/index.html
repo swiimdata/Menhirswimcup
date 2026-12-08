@@ -367,17 +367,17 @@ const lastCode=()=>{let l=0;for(let n=1;n<=NM;n++)if(M[n].code)l=n;return l};
 function saveCache(m){
   try{
     const evs=Object.values(m.EV).map(e=>({id:e.id,label:e.label,ep:e.ep,rel:!!e.rel,sx:e.sx,n:e.n,cand:e.cand||0,rows:e.rows.map(r=>[r.nom,r.an,r.club,r.pts,r.t,r.rd,r.sw?r.sw.map(x=>[x.n,x.an]):null])}));
-    ls("cache_"+m.code,JSON.stringify({info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
+    ls("cache_"+m.code,JSON.stringify({v:3,info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
   }catch(e){}
 }
 function restoreCache(m){
   try{
-    const c=JSON.parse(ls("cache_"+m.code)||"null"); if(!c||!c.pl)return false;
+    const c=JSON.parse(ls("cache_"+m.code)||"null"); if(!c||!c.pl||c.v!==3)return false;
     m.YR=c.yr; m.info=c.info||null; m.EV={}; m.PL=c.pl; m.SXMAP=c.sx||{}; m.EVX={};
     c.evs.forEach(e=>{const rk={};e.rows.forEach(r=>{rk[r[5]||""]=(rk[r[5]||""]||0)+1});
       m.EV[e.id||("n:"+nz(e.label))]={id:e.id,label:e.label,ep:e.ep,rel:e.rel,sx:e.sx,n:e.n,cand:e.cand,bad:[],t:0,rk,
       rows:e.rows.map(r=>({ep:e.ep,rel:e.rel,nom:r[0],an:r[1],sx:e.sx,club:r[2],yr:c.yr,pts:r[3],t:r[4],rd:r[5],sw:r[6]?r[6].map(x=>({n:x[0],an:x[1]})):null}))}});
-    computeM(m); m.final=true; m.loaded=true; return true;
+    computeM(m); m.loaded=true; m.final=!Object.values(m.EV).some(e=>e.rows.some(r=>r.rel&&r.chk&&r.chk.v==="?")); return true;
   }catch(e){return false}
 }
 function lineN(m,l){
