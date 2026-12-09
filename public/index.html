@@ -513,8 +513,7 @@ function renderManche(n){
     $("th").innerHTML=`<span>#</span><span>Club</span><span>Pts</span>`;
     $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span><b>${c.sc[catSel]||0}</b></div>`).join("")||empty;
   }
-  const nc=res&&res.nc.length?` · <b class="warn">Relais non conforme${res.nc.length>1?"s":""} : ${esc(res.nc.join(" ; "))}</b>`:"";
-  const unv=res&&res.unv?` · <b class="warn">${res.unv} relais non vérifié${res.unv>1?"s":""} (voir détail)</b>`:"";
+  const nc="", unv="";   // relais non conformes / non vérifiés : calcul interne, volontairement non affiché
   const hors=res&&res.hors.length?` · <b class="warn">Hors classement : ${esc(res.hors.slice(0,4).join(", "))}${res.hors.length>4?"…":""}</b>`:"";
   $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length?` · <b class="warn">${esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
   // détail des performances (toujours le détail complet du club)
@@ -524,7 +523,7 @@ function renderManche(n){
     if(op)CATS.forEach(([ck,cn])=>{
       const ps=c.det.filter(x=>x.cat===ck); if(ck==="REL"&&!ps.length)return;
       h+=`<div class="dk"><span>${cn}</span><span>${c.sc[ck]||0}</span></div>`;
-      h+=ps.length?ps.map((x,j)=>`<div class="pf"><span class="k">${j+1}</span><span class="nm">${esc(x.nom)}<span class="ep">${esc(x.ep.replace("X","x"))} · ${esc(x.t||"")}${x.chk?(x.chk.v==="ok"?" · ✔ conforme":x.chk.v==="?"?" · ? "+esc(x.chk.why):""):""}</span></span><span class="pp">${x.p}</span></div>`).join(""):`<div class="pf"><span></span><span class="ep">Aucune performance</span></div>`;
+      h+=ps.length?ps.map((x,j)=>`<div class="pf"><span class="k">${j+1}</span><span class="nm">${esc(x.nom)}<span class="ep">${esc(x.ep.replace("X","x"))} · ${esc(x.t||"")}</span></span><span class="pp">${x.p}</span></div>`).join(""):`<div class="pf"><span></span><span class="ep">Aucune performance</span></div>`;
     });
     return h+`</div>`;
   }).join("");
