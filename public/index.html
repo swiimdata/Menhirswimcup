@@ -211,7 +211,8 @@ for(let n=1;n<=NM;n++)M[n]={n,code:"",EV:{},YR:new Date().getFullYear(),res:null
 
 /* ---------- réseau ---------- */
 async function G(u){
-  const r=await fetch(u,{cache:"no-store"}); if(!r.ok)throw new Error("HTTP "+r.status);
+  let r; for(let i=0;i<3;i++){ r=await fetch(u,{cache:"no-store"}); if(r.ok||!(r.status===403||r.status===429||r.status>=500))break; await new Promise(z=>setTimeout(z,500*(i+1))) }
+  if(!r.ok)throw new Error("HTTP "+r.status);
   const b=await r.arrayBuffer();
   try{return new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){return new TextDecoder("windows-1252").decode(b)}
 }
@@ -364,8 +365,8 @@ async function loadStructure(m){
       d.querySelectorAll("td.resStructureIndividu1,td.resStructureIndividu2").forEach(td=>{
         const t=td.textContent.replace(/\s+/g," ").trim(), y=t.match(/^(.+?)\s*\(?((?:19|20)\d\d)\)?(?!\d)/); if(!y)return;
         mp[swKey(y[1].trim(),+y[2])]=td.className.indexOf("Individu2")>=0?"F":"M"; n++});
-    }catch(e){m.errs.push("structure "+id+" : "+e.message)}}};
-  await Promise.all(Array.from({length:4},w));
+    }catch(e){m.stErr=e.message}}};
+  await Promise.all(Array.from({length:2},w));
   if(n>0){m.stOk=true;m.stN=n}
 }
 async function pool(m,list,k){
@@ -415,7 +416,7 @@ async function refreshManche(m,full){
     const last=all.filter(e=>e.n>0).slice(-4);
     const todo=(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id);
     const needSx=Object.values(RULES[m.n]||{}).some(r=>r.par);
-    if(needSx&&(doFull||!m.stOk)){try{await loadStructure(m)}catch(e){m.errs.push(e.message)}}
+    if(needSx&&(doFull||!m.stOk)){try{await loadStructure(m)}catch(e){m.stErr=e.message}}
     const ex=needSx&&!m.stOk?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // secours : si la page structure est illisible, le sexe vient des courses individuelles Dames/Messieurs
     await pool(m,todo.concat(ex),5);
     m.cyc++; m.loaded=true; m.lastOk=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -515,7 +516,7 @@ function renderManche(n){
   }
   const nc="", unv="";   // relais non conformes / non vérifiés : calcul interne, volontairement non affiché
   const hors=res&&res.hors.length?` · <b class="warn">Hors classement : ${esc(res.hors.slice(0,4).join(", "))}${res.hors.length>4?"…":""}</b>`:"";
-  $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length?` · <b class="warn">${esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
+  $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length&&!(res&&res.nbRes>0)?` · <b class="warn">${esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
   // détail des performances (toujours le détail complet du club)
   $("det").innerHTML=L.map((c,i)=>{
     const op=OPENC[c.key]===true;

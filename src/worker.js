@@ -2,7 +2,7 @@
 // (équivalent de la règle Netlify "/ffn/*  https://www.liveffn.com/:splat  200")
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 
-function upstream(target, cache) {
+function upstream(target, cache, ttl = 20) {
   return fetch(target, {
     headers: {
       "User-Agent": UA,
@@ -10,9 +10,9 @@ function upstream(target, cache) {
       "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.5",
       "Referer": "https://www.liveffn.com/",
     },
-    // cache de bord 20 s pour les réponses OK seulement : un refus (403...) n'est jamais mémorisé
+    // cache de bord (20 s, 10 min pour la page structure) pour les réponses OK seulement : un refus (403...) n'est jamais mémorisé
     cf: cache
-      ? { cacheEverything: true, cacheTtlByStatus: { "200-299": 20, "300-599": 0 } }
+      ? { cacheEverything: true, cacheTtlByStatus: { "200-299": ttl, "300-599": 0 } }
       : { cacheTtl: 0 },
   });
 }
@@ -27,11 +27,12 @@ export default {
       const path = url.pathname.slice(5);
       if (!path.startsWith("cgi-bin/")) return new Response("Introuvable", { status: 404 });
       const target = "https://www.liveffn.com/" + path + url.search;
-      let r = await upstream(target, true);
-      if (r.status === 403 || r.status === 429 || r.status >= 500) {
-        await new Promise((res) => setTimeout(res, 400));
-        const r2 = await upstream(target, false); // 2e essai, sans cache
-        if (r2.ok) r = r2;
+      const ttl = url.search.includes("action=structure") ? 600 : 20; // liste des clubs/nageurs : change peu
+      let r = await upstream(target, true, ttl);
+      for (let i = 1; i <= 3 && (r.status === 403 || r.status === 429 || r.status >= 500); i++) {
+        await new Promise((res) => setTimeout(res, 350 * i));
+        const r2 = await upstream(target, false); // nouvel essai, sans cache
+        if (r2.ok) { r = r2; break; }
       }
       const h = new Headers();
       const ct = r.headers.get("content-type");
