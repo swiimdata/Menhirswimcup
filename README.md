@@ -13,3 +13,7 @@ Dans `public/index.html`, tableau `const EXCL=[]` : ajouter `{m:1,club:"AURAY NA
 Voir `RULES` (composition des relais) et `TG` (épreuves retenues par manche) dans `public/index.html`.
 
 Déploiement automatique : chaque commit sur main redéploie le site.
+
+## Hébergement Vercel (comme Netlify)
+`vercel.json` à la racine : site statique (`public/`) + règle `/ffn/* -> https://www.liveffn.com/*`.
+Le navigateur appelle LiveFFN à travers Vercel (même principe que Netlify). Dans le projet Vercel : Root Directory = `./`.
