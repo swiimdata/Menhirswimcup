@@ -30,7 +30,7 @@ export default {
       // par un relais Netlify (redirection /ffn/* -> liveffn.com), puis en direct si Netlify échoue.
       const bases = [(env.FFN_BASE || "https://suivicompe.netlify.app/ffn/"), "https://www.liveffn.com/"];
       const ttl = url.search.includes("action=structure") ? 600 : 20; // liste des clubs/nageurs : change peu
-      let r = null, via = "";
+      let r = null, via = "", tried = [];
       for (const base of bases) {
         const target = base + path + url.search;
         let rr = await upstream(target, true, ttl);
@@ -39,7 +39,7 @@ export default {
           const r2 = await upstream(target, false);
           if (r2.ok) rr = r2;
         }
-        r = rr; via = new URL(base).host;
+        r = rr; via = new URL(base).host; tried.push(via + ":" + rr.status);
         if (rr.ok) break;
       }
       const h = new Headers();
@@ -48,6 +48,7 @@ export default {
       h.set("cache-control", "no-store");
       h.set("x-upstream-status", String(r.status));
       h.set("x-via", via);
+      h.set("x-tried", tried.join(","));
       return new Response(r.body, { status: r.status, headers: h });
     }
     return env.ASSETS.fetch(request);
