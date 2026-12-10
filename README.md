@@ -14,6 +14,5 @@ Voir `RULES` (composition des relais) et `TG` (épreuves retenues par manche) da
 
 Déploiement automatique : chaque commit sur main redéploie le site.
 
-## Hébergement Vercel (comme Netlify)
-`vercel.json` à la racine : site statique (`public/`) + règle `/ffn/* -> https://www.liveffn.com/*`.
-Le navigateur appelle LiveFFN à travers Vercel (même principe que Netlify). Dans le projet Vercel : Root Directory = `./`.
+## Hébergement Vercel
+Voir `relay/README.md` : le site déployé sur Vercel est `relay/public` (copie de `public/`).

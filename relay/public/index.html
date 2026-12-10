@@ -1,1 +1,586 @@
-<!doctype html><meta charset="utf-8"><title>Relais LiveFFN</title><p>Relais LiveFFN (lecture seule) pour Menhir Swim Cup.
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Menhir Swim Cup</title><link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03212b;--p1:rgba(255,255,255,.08);--p2:rgba(255,255,255,.04);--ln:rgba(255,255,255,.2);--tq:#22d3c5;--tq2:#7ff0e6;--au:#ffc933;--au2:#ffe27a;--vt:#2ee59d;--tx:#f2fcff;--mu:#a6d9e0;--mu2:#6fb0bb;--rd:#ff8a97;--red:#e63946}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 30% at 20% 4%,rgba(34,211,197,.20),transparent 70%),radial-gradient(ellipse 60% 25% at 90% 38%,rgba(34,211,197,.12),transparent 70%),radial-gradient(ellipse 70% 30% at 10% 80%,rgba(127,240,230,.10),transparent 70%),linear-gradient(180deg,#03212b 0,#05353f 40%,#07505c 100%);background-attachment:fixed;color:var(--tx);font:500 15px/1.25 Barlow,system-ui,sans-serif;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:460px;padding:12px max(8px,env(safe-area-inset-right)) 24px max(8px,env(safe-area-inset-left))}
+h1{font:italic 800 clamp(30px,10.2vw,46px)/.95 "Barlow Condensed",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff 0,var(--tq2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+#tag{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--au);font:italic 700 17px "Barlow Condensed",sans-serif;letter-spacing:2px;margin:6px 0 2px;text-transform:uppercase}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:12px}.lg{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:50%;background:#ecf6f8;box-shadow:0 2px 0 rgba(0,0,0,.3)}.lg img{height:40px;width:auto;display:block}
+.wave{height:14px;margin:2px 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%237ff0e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 14px;opacity:.75}
+#sub{width:max-content;max-width:calc(100% - 4px);text-align:center;margin:6px auto 10px;background:linear-gradient(180deg,#ffe27a,#ffb703);color:#3a2800;font:italic 800 clamp(21px,6.8vw,26px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:5px clamp(12px,5vw,20px) 4px;border-radius:999px;box-shadow:0 3px 0 #b3760b,0 6px 14px rgba(0,0,0,.3)}
+#info{margin:0 0 10px;padding:7px 10px;text-align:center;background:var(--p1);border:1px solid rgba(34,211,197,.55);border-radius:14px;line-height:1.3}
+#info b{display:block;color:var(--tq2);font-weight:700;font-size:17px}
+#info span{display:block;color:var(--tx);font-size:15px}
+.bar{display:flex;gap:4px;margin-bottom:8px}
+.bar button{flex:1;padding:7px 2px;border:1px solid var(--ln);border-radius:999px;background:var(--p1);color:#e3f7fa;font:600 15px Barlow,sans-serif}
+.bar button.on{color:#3a2800;border-color:transparent}
+#mt button.on{background:linear-gradient(180deg,#ffe27a,#ffb703);box-shadow:0 3px 0 #b3760b}#mt button.g{flex:2}#mt button.g.on{background:linear-gradient(180deg,var(--tq2),var(--tq));color:#033b3a;box-shadow:0 3px 0 #0e8a82}#mt button[disabled]{opacity:.35}
+#sorts{display:flex;gap:4px;margin-bottom:8px}
+#sorts button{flex:1;padding:5px;border:1px solid var(--ln);border-radius:999px;background:none;color:var(--mu);font:600 15px Barlow}
+#sorts button.on{background:var(--tq);color:#033b3a;border-color:var(--tq)}
+.rope,#hdr::before,footer .ln{content:"";display:block;height:10px;background:radial-gradient(circle at 7px 5px,var(--red) 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,radial-gradient(circle at 21px 5px,#fff 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 1px no-repeat}
+#hdr::before{margin-bottom:4px}
+#th,.r{display:grid;grid-template-columns:var(--cols,44px minmax(0,1fr) 52px 34px 44px);gap:2px;align-items:center;padding:4px 6px;font-size:15px}
+#th{color:var(--tq2);font:italic 700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px}
+.r{height:33px;margin-bottom:3px;border-radius:10px;background:var(--p1);border:1px solid rgba(255,255,255,.07);border-left:5px solid transparent}
+#th span:nth-child(n+3),.r span:nth-child(n+3),.r b{text-align:right}
+.r .c{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.r .n{font:italic 800 20px "Barlow Condensed",sans-serif;white-space:nowrap;color:var(--tq2)}.r .up{color:var(--vt);font-weight:700}.r .dn{color:var(--rd);font-weight:700}.r .eq{color:var(--mu)}.r .mb{color:#e3f7fa}
+.r b{font:italic 800 21px "Barlow Condensed",sans-serif;color:var(--au2)}
+#st{color:var(--mu);font-size:15px;margin-top:10px;line-height:1.3}.warn{color:var(--au2)}
+small{display:block;color:var(--mu2);font-size:15px;margin-top:8px;line-height:1.3}
+h2{font:italic 800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;margin:16px 0 6px;color:var(--tq2)}
+#legend{margin-bottom:8px;color:#e3f7fa}
+.big{font-size:17px}.big b{font:italic 800 32px "Barlow Condensed";color:var(--au)}
+.ret{color:var(--mu);font-size:15px;margin-bottom:6px;line-height:1.3}
+.pg{height:10px;border-radius:5px;background:var(--p1);margin-top:4px;overflow:hidden}.pg i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--tq),var(--vt),var(--au))}
+.gp{margin-bottom:6px}
+.gh2{display:flex;justify-content:space-between;background:var(--p1);border-left:5px solid var(--tq);border-radius:10px;padding:7px 8px;font-weight:600;font-size:15px;cursor:pointer}
+.gh2.fin{border-color:var(--vt);color:var(--mu)}
+.tv{display:grid;grid-template-columns:48px 1fr;gap:6px;padding:4px 4px;font-size:15px;border-bottom:1px solid var(--p1)}
+.tv .m{color:var(--mu)}.tv .l{font-weight:600;display:flex;flex-direction:column}
+small2{display:block;font-weight:400;font-size:15px}
+.tv.ok small2{color:var(--vt)}.tv.nx{background:rgba(255,201,51,.15);border-radius:8px}.tv.nx small2{color:var(--au2);font-weight:600}.tv.fu .l{color:var(--mu)}.tv.fu small2{color:var(--mu2)}.tv.bad small2{color:var(--rd);font-weight:700}
+#diag{color:var(--mu);font-size:15px;margin-top:6px;word-break:break-word}
+#det{margin-bottom:6px}.dc{margin-bottom:6px}
+.dh{display:flex;justify-content:space-between;gap:6px;background:var(--p1);border-left:5px solid var(--au);border-radius:10px;padding:7px 8px;font-weight:600;font-size:15px;cursor:pointer}
+.dh span:last-child{white-space:nowrap;color:var(--au2)}.dh span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk{margin:6px 0 2px;padding:0 4px;display:flex;justify-content:space-between;color:var(--tq2);font-weight:700;font-size:15px}
+.pf{display:grid;grid-template-columns:20px 1fr auto;gap:4px;padding:3px 4px;border-bottom:1px solid var(--p1);font-size:15px}
+.pf .k{color:var(--mu2)}.pf .nm{font-weight:600}.pf .ep{display:block;color:var(--mu);font-weight:400}.pf .pp{font-weight:700;text-align:right;color:var(--au2)}
+footer{margin-top:22px;text-align:left;padding-bottom:64px}
+footer .ln{margin-bottom:14px}
+.pw{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.pw span{font-size:15px;color:var(--mu2);letter-spacing:1.5px;text-transform:uppercase}
+.pw b{white-space:nowrap;font:italic 800 28px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:1px;color:var(--tx)}
+.pw em{font-style:normal;color:var(--au)}
+#cz{margin-top:26px}#czb{color:rgba(255,255,255,.14);cursor:pointer;font-size:15px;user-select:none}
+#czp{margin-top:8px;color:var(--mu);font-size:15px}
+#czp label{display:flex;align-items:center;gap:8px;margin:4px 0}#czp label{color:#e3f7fa}
+#czp input{flex:1;min-width:0;background:var(--p1);border:1px solid var(--ln);border-radius:8px;color:#fff;font:15px Barlow;padding:5px 8px}
+#czp .bt{display:flex;gap:4px;margin-top:8px}#czp .bt button{flex:1;padding:6px 2px;border:0;border-radius:999px;background:var(--p1);color:#e3f7fa;font:600 15px Barlow}
+#czm{margin-top:8px;word-break:break-word}
+body.shot h2,body.shot #legend,body.shot #tl,body.shot #st,body.shot small,body.shot #sorts,body.shot #cz,body.shot #det{display:none}
+@media(max-width:340px){.bar button,#sorts button{font-size:14px}.r{padding:4px 4px}}
+</style></head><body><main>
+<h1>Menhir Swim Cup</h1><div id="tag">🏊 Résultats en direct · 2027</div><div class="wave"></div><div id="sub">…</div><div id="info" hidden></div>
+<div class="bar" id="mt"></div>
+<div class="bar" id="tabs"></div><div id="sorts"></div>
+<div id="hdr"><div id="th"></div><div id="rows"></div></div>
+<div id="detw"><h2>Détail des performances</h2><div id="det"></div></div>
+<div id="st"></div>
+<div id="tlw"><h2>Épreuves prises en compte</h2><div id="legend"></div><div id="tl"></div><div id="diag"></div></div>
+<small>Pts = total de la manche : les 3 meilleures performances de chaque club par épreuve, dans chacune des 4 catégories (U13 filles, U13 gars, 14 ans et + filles, 14 ans et + gars) + les relais. Bar. = points de classement de la manche (12 · 10 · 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1). Σ = cumul sur la saison. Classement provisoire tant que les épreuves ne sont pas toutes nagées. Seuls les résultats publiés sur ffnatation.fr font foi.</small>
+<footer><span class="ln"></span><div class="ft"><div class="pw"><span>Propulsé par</span><b>Envoi les watts <em>⚡</em></b></div><span class="lg"><img src="/logo.png" alt="Menhir Swim Cup"></span></div>
+<div id="cz"><span id="czb">⚙︎</span><div id="czp" hidden><div>Codes compétition LiveFFN</div><div id="czi"></div>
+<div class="bt"><button id="czt">Tester ici</button><button id="czc">Copier</button><button id="czr">Réinit.</button></div><div id="czm"></div></div></div></footer>
+</main>
+<script>
+const CFG={"CLUBS":["AURAY NATATION","BAUD NATATION","CAUDAN NATATION","EN PONTIVY","LORIENT NATATION","NC QUESTEMBERT","NIVILLAC NATATION","PLOEMEUR NATATION","UN PLOËRMEL","VANNES AGGLO NATATION"]};
+/*CORE*/
+/* ===== Règlement Menhir Swim Cup ===== */
+const TOP_EPREUVE=3;        // 3 meilleures performances par club, par épreuve et par catégorie
+const TOP_RELAIS=1;         // relais : nb d'équipes retenues par club et par épreuve (1 = seulement la meilleure)
+const AGE_U13_MAX=13;       // U13 = année de la compétition - année de naissance <= 13 (nés 2013-2014 en 2026 l'an dernier) ; 14 ans et + au-delà
+const ANNEE_REF=0;          // 0 = année de l'édition déduite de la date de la manche (sept. à déc. -> année suivante) ; sinon forcer ex. 2027
+const BAREME=[12,10,8,7,6,5,4,3,2,1];
+/* Relais jugés non conformes au règlement Menhir (parité, U13...) : ils gardent leur temps officiel mais ne marquent pas de points.
+   Un relais = manche + club + épreuve + temps. Exemple : {m:1,club:"AURAY NATATION",ep:"10X50 NL",t:"04:56.30"}  (sans t : tous les relais du club dans cette épreuve) */
+const EXCL=[];
+/* Règles de composition des relais (par manche et épreuve) : par = parité F/G ; u13 = mini de nageurs U13 ; a14 = mini de 14 ans et + ; a11 = mini de 11 ans et moins ; a1213 = mini de 12-13 ans */
+const RULES={1:{"4X100 NL":{par:1},"4X100 4N":{par:1},"10X50 NL":{par:1}},
+ 2:{"10X50 NL":{par:1,u13:2}},3:{"10X50 NL":{par:1,u13:2}},4:{"10X50 NL":{par:1,u13:2}},5:{"10X50 NL":{par:1,u13:2}},
+ 6:{"4X100 NL":{par:1,a11:2,a1213:2},"4X100 4N":{par:1,a14:4},"10X100 NL":{par:1,a1213:2,a14:8}}};
+const TG={1:["4X100 NL","4X100 4N","10X50 NL"],2:["50 NL","400 NL","200 4N","10X50 NL"],3:["50 PAP","50 NL","50 DOS","50 BRA","10X50 NL"],4:["100 NL","100 DOS","100 PAP","100 BRA","10X50 NL"],5:["200 PAP","200 DOS","200 BRA","200 NL","10X50 NL"],6:["4X100 NL","4X100 4N","10X100 NL"]};
+const nz=x=>String(x==null?"":x).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim().toUpperCase();
+const CATS=[["U13F","U13 filles"],["U13M","U13 gars"],["14F","14 ans et + filles"],["14M","14 ans et + gars"],["REL","Relais"]];
+/* "50 Nage Libre Dames" -> "50 NL" ; "4x100 4 Nages Mixte" -> "4X100 4N" ; null si épreuve non reconnue */
+function epKey(s){
+  const t=nz(s).replace(/^RELAIS\s+/,"");
+  const m=t.match(/^(?:(\d+)\s*X\s*)?(\d+)\s+(.*)$/); if(!m)return null;
+  const r=m[3];
+  const st=/LIBRE|\bNL\b/.test(r)?"NL":/PAPILLON|\bPAP\b/.test(r)?"PAP":/\bDOS\b/.test(r)?"DOS":/BRASSE|\bBRA\b/.test(r)?"BRA":/4\s*N|NAGES/.test(r)?"4N":null;
+  return st?(m[1]?m[1]+"X":"")+m[2]+" "+st:null;
+}
+const swKey=(n,an)=>nz(n).split(" ").sort().join(" ")+"|"+an;   // insensible à l'ordre NOM Prénom / Prénom NOM
+/* nageurs d'un relais : "... NOM Prénom 2010 FRA NOM Prénom 2011 FRA ..." */
+function parseSwimmers(txt){
+  const t=String(txt||"").replace(/((?:19|20)\d\d)\)?\s+[A-Z]{3}\b/g,"$1 ").replace(/\bFRA\b/g," ");
+  const out=[], seen=new Set(), re=/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’\-. ]*?)\s*\(?((?:19|20)\d\d)\)?(?!\d)/g;
+  let m; while((m=re.exec(t))){
+    const n=m[1].replace(/^[\s.\-–)]+/,"").trim(); if(n.length<3)continue;
+    const k=swKey(n,m[2]); if(seen.has(k))continue; seen.add(k); out.push({n,an:+m[2]});
+  }
+  return out;
+}
+/* verdict : ok / ko (+ raison) / ? (non vérifiable : composition incomplète ou sexe inconnu) */
+function checkRelay(rule,sw,mp,yr,ep){
+  if(!rule)return {v:"ok"};
+  const legs=+((String(ep).match(/^(\d+)X/)||[0,0])[1]);
+  // on ignore le texte parasite (dates, pied de page…) lu comme nageur : âge plausible 5-90 ans, et au plus "legs" nageurs (ils suivent la ligne de l'équipe)
+  sw=(sw||[]).filter(s=>{const a=yr-s.an;return a>=5&&a<=90});
+  if(legs&&sw.length>legs)sw=sw.slice(0,legs);
+  if(!sw.length)return {v:"?",why:"composition non lue"};
+  const miss=legs?Math.max(0,legs-sw.length):0;
+  let F=0,G=0,U=0,u13=0,u11=0,a1213=0,a14=0;
+  sw.forEach(s=>{const sx=mp[swKey(s.n,s.an)]; if(sx==="F")F++;else if(sx==="M")G++;else U++;
+    const age=yr-s.an; if(age<=AGE_U13_MAX)u13++; if(age<=11)u11++; else if(age<=13)a1213++; else a14++;});
+  const bad=[], half=(legs||sw.length)/2;
+  // une infraction est certaine même si la composition est incomplète (nageurs manquants / sexe inconnu)
+  if(rule.par&&(F>half||G>half))bad.push(F+"F/"+G+"G");
+  if(rule.u13&&u13+miss<rule.u13)bad.push("U13 "+u13+"/"+rule.u13);
+  if(rule.a14&&a14+miss<rule.a14)bad.push("14+ "+a14+"/"+rule.a14);
+  if(rule.a11&&u11+miss<rule.a11)bad.push("≤11 ans "+u11+"/"+rule.a11);
+  if(rule.a1213&&a1213+miss<rule.a1213)bad.push("12-13 ans "+a1213+"/"+rule.a1213);
+  if(bad.length)return {v:"ko",why:bad.join(", ")};
+  if(miss)return {v:"?",why:sw.length+"/"+legs+" nageurs lus"};
+  if(rule.par&&U>0)return {v:"?",why:U+" sexe(s) inconnu(s)"};
+  return {v:"ok"};
+}
+const tn=t=>String(t||"").replace(/^(0+:)+/,"").replace(/^0+(?=\d)/,"");
+const catOfRd=rd=>String(rd||"").replace(/^(S[ée]ries?|1\/2 Finale|Finale(?: [A-D])?)\s*/i,"").trim();
+// rows: {ep (code), rel, nom, an, sx:'F'|'M'|'X', club, yr, pts, t, rd}   cfg: {clubs:[...], order:[codes], all:bool}
+function computeManche(rows,cfg){
+  const off=new Map(); cfg.clubs.forEach(k=>off.set(nz(k),k));
+  const ord={}; (cfg.order||[]).forEach((e,i)=>ord[e]=i);
+  const clubs=new Map(), hors=new Map(), nc=[]; let nbIgn=0, unv=0;
+  for(const r of rows){
+    const club=nz(r.club); if(!club)continue;
+    const pts=+r.pts; if(!(pts>0))continue;
+    const known=off.has(club);
+    if(!known&&!cfg.all){hors.set(club,String(r.club).trim().toUpperCase());continue}
+    if(r.rel&&(cfg.excl||[]).some(x=>nz(x.club)===club&&x.ep===r.ep&&(!x.t||tn(x.t)===tn(r.t)))){nc.push(String(r.club).trim().toUpperCase()+" "+r.ep.replace("X","x")+" "+(r.t||""));continue}
+    if(r.rel&&r.chk&&r.chk.v==="ko"){nc.push(String(r.club).trim().toUpperCase()+" "+r.ep.replace("X","x")+" "+(r.t||"")+" ("+r.chk.why+")");continue}
+    if(r.rel&&r.chk&&r.chk.v==="?")unv++;
+    let cat,grp,nom;
+    if(r.rel){ cat="REL"; grp=r.ep+"|"+r.sx+"|"+catOfRd(r.rd); nom="Relais · "+(r.t||"")+"|"+pts }
+    else{
+      const an=+r.an; if(!(an>=1900)||!r.yr){nbIgn++;continue}
+      const age=r.yr-an, sx=String(r.sx).trim().toUpperCase();
+      if(sx!=="F"&&sx!=="M")continue;
+      cat=(age<=AGE_U13_MAX?"U13":"14")+sx; grp=r.ep; nom=String(r.nom).trim();
+    }
+    if(!clubs.has(club))clubs.set(club,{disp:known?off.get(club):String(r.club).trim().toUpperCase(),m:new Map()});
+    const dc=clubs.get(club).m; if(!dc.has(cat))dc.set(cat,new Map());
+    const dg=dc.get(cat); if(!dg.has(grp))dg.set(grp,new Map());
+    const dn=dg.get(grp); if(!dn.has(nom)||pts>dn.get(nom).p)dn.set(nom,{p:pts,t:r.t||"",ep:r.ep,rel:!!r.rel,chk:r.chk});
+  }
+  off.forEach((d,k)=>{ if(!clubs.has(k))clubs.set(k,{disp:d,m:new Map()}) });
+  const out=[];
+  for(const [key,cl] of clubs){
+    const sc={}; let tot=0; const det=[];
+    for(const c of CATS){
+      let s=0; const dcat=cl.m.get(c[0]);
+      if(dcat){
+        for(const [grp,dn] of dcat){
+          const lim=c[0]==="REL"?TOP_RELAIS:TOP_EPREUVE;
+          const v=[...dn].map(([nom,o])=>({cat:c[0],ep:o.ep,nom:c[0]==="REL"?cl.disp:nom,p:o.p,t:o.t,grp,chk:o.chk})).sort((a,b)=>b.p-a.p).slice(0,lim);
+          v.forEach(x=>{s+=x.p;det.push(x)});
+        }
+      }
+      sc[c[0]]=s; tot+=s;
+    }
+    det.sort((a,b)=>((ord[a.ep]==null?99:ord[a.ep])-(ord[b.ep]==null?99:ord[b.ep]))||(b.p-a.p));
+    out.push({key,club:cl.disp,sc,tot,det});
+  }
+  out.sort((a,b)=>b.tot-a.tot);               // tri stable
+  const any=out.some(o=>o.tot>0);                                         // classement de manche : ex-aequo = même rang et même barème (comme l'Excel)
+  out.forEach(o=>{const r=1+out.filter(x=>x.tot>o.tot).length; o.rang=r; o.ex=out.filter(x=>x.tot===o.tot).length>1&&any; o.rx=r+(o.ex?"ex":""); o.bar=(any&&r<=BAREME.length)?BAREME[r-1]:0});
+  return {clubs:out,hors:[...hors.values()],nc,unv,nbIgn};
+}
+/*ENDCORE*/
+
+/* ===== MSC 6 manches ===== */
+const $=id=>document.getElementById(id);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem("msc_"+k);if(v===null)localStorage.removeItem("msc_"+k);else localStorage.setItem("msc_"+k,v)}catch(e){}};
+const UP=new URLSearchParams(location.search);
+const NM=6;
+/* Codes des compétitions LiveFFN, une par manche (à compléter au fil de la saison) */
+const CODES_DEF={"1":"94870","2":"95382","3":"95386","4":"95390","5":"95392","6":""};
+function codes(){const o=Object.assign({},CODES_DEF);try{const s=JSON.parse(ls("codes")||"{}");for(const k in s)o[k]=String(s[k]).trim()}catch(e){}return o}
+const TABS=[["T","Total"],["U13F","U13 F"],["U13M","U13 G"],["14F","14+ F"],["14M","14+ G"],["REL","Relais"]];
+const MOIS=["JANVIER","FEVRIER","MARS","AVRIL","MAI","JUIN","JUILLET","AOUT","SEPTEMBRE","OCTOBRE","NOVEMBRE","DECEMBRE"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let CATSEL="T", SORT=ls("sort")||"manche", SEL=null, PICKED=false;
+const ALL=UP.get("all")==="1";
+const OPEN={}, OPENC={};
+const M={};
+for(let n=1;n<=NM;n++)M[n]={n,code:"",EV:{},YR:new Date().getFullYear(),res:null,PL:[],info:null,EVX:{},SXMAP:{},final:false,cyc:0,errs:[],lastOk:"",stOk:false,prevCount:-1,loaded:false,busy:false};
+
+/* ---------- réseau ---------- */
+let BLOCK=0;   // LiveFFN refuse (403/429) : on arrête de l'interroger pendant quelques minutes
+async function G(u){
+  if(Date.now()<BLOCK)throw new Error("HTTP 403");
+  let r=await fetch(u,{cache:"no-store"});
+  if(!r.ok&&(r.status===429||r.status>=500)){await new Promise(z=>setTimeout(z,700)); r=await fetch(u,{cache:"no-store"})}
+  if(r.status===403||r.status===429)BLOCK=Date.now()+4*60000;
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const b=await r.arrayBuffer();
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){return new TextDecoder("windows-1252").decode(b)}
+}
+const urlR=(m,q)=>"/ffn/cgi-bin/resultats.php?competition="+m.code+"&langue=fra"+(q||"");
+const doc=h=>new DOMParser().parseFromString(h,"text/html");
+const sexeDe=s=>/Dames/i.test(s)?"F":/Messieurs/i.test(s)?"M":/Mixte|Open/i.test(s)?"X":"";
+const isRel=s=>/(^|\D)\d+\s*x\s*\d+/i.test(s);
+const EVRX="((?:\\d+\\s*x\\s*)?\\d+\\s+.*?(?:Dames|Messieurs|Mixtes?|Open))";
+const evLabel=t=>{const x=t.match(new RegExp(EVRX,"i"));return x?x[1].replace(/\s+/g," ").trim():null};
+function roundKey(t){
+  t=t||""; let ty="";
+  if(/S[ée]ries?/i.test(t))ty="Séries";
+  else if(/Demi|(^|\D)1\s*\/\s*2(?!\d)/i.test(t))ty="1/2 Finale";
+  else if(/Finale/i.test(t)){const f=t.match(/Finale\s*([A-D])(?![a-zé])/);ty="Finale"+(f?" "+f[1]:"")}
+  let c="";
+  const u=t.match(/(?:^|[^A-Za-z])U\s?(\d\d)(?:\s*[-–]\s*U?\s?(\d\d))?/);
+  if(u)c="U"+u[1]+(u[2]?"-"+u[2]:"");
+  else{const r=t.match(/(?:^|\D)(\d\d)\s*\/\s*(\d\d)(?!\d)/); if(r)c=r[1]+"/"+r[2];
+    else{const p=t.match(/(?:^|\D)(\d\d)\s*\+/); if(p)c=p[1]+"+"}}
+  return (ty+(c?" "+c:"")).trim();
+}
+async function loadIndex(m){
+  const h=await G(urlR(m)), d=doc(h);
+  const my=d.body.textContent.match(/(\d{1,2})\s+(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)\s+(20\d\d)/i);
+  const ttl=(d.title||"").replace(/^\s*liveffn\.com\s*-\s*/i,"").replace(/\s*\([^)]*\)\s*$/,"").trim();
+  const fl=d.body.textContent.replace(/\s+/g," ");
+  const lm=fl.match(/Lieu\s*:?\s*(.+?)\s*(?:Bassin|Date|Du\s|Organis|Chrono|$)/i), bm=fl.match(/Bassin\s*:?\s*(\d+\s*m)/i);
+  const W="[A-Za-zÀ-ÿ]+", dm=fl.match(new RegExp("Du\\s+"+W+"\\s+\\d{1,2}(?:\\s+"+W+")?\\s+au\\s+"+W+"\\s+\\d{1,2}\\s+"+W+"\\s+\\d{4}","i"))||fl.match(new RegExp("(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\\s+\\d{1,2}\\s+"+W+"\\s+\\d{4}","i"));
+  m.info={name:ttl,lieu:lm?lm[1].slice(0,40).trim():"",bassin:bm?bm[1]:"",date:dm?dm[0]:(my?my[0]:"")};
+  if(my){const mi=MOIS.indexOf(nz(my[2])); m.YR=ANNEE_REF||(+my[3]+(mi>=8?1:0))}
+  const EV=m.EV, tgt=TG[m.n]||[];
+  const isT=lb=>{const k=epKey(lb);return !!k&&tgt.includes(k)};   // seules les épreuves ciblées de la manche comptent
+  const idMap=new Map(), anchors=[], oth=new Map();
+  d.querySelectorAll('a[href*="go=epreuve"]').forEach(a=>{
+    const mm=(a.getAttribute("href")||"").match(/epreuve=(\d+)/); if(!mm)return;
+    const t=a.textContent.replace(/\s+/g," ").trim().replace(/^[\s»›>]+/,"");
+    const x=t.match(/^(\d{1,2})h(\d{2})\s*[-–]\s*(.+)$/); const rest=x?x[3]:t;
+    const lb=evLabel(rest); if(!lb)return;
+    if(!isT(lb)){ if(!isRel(lb)&&/Dames|Messieurs/i.test(lb))oth.set(mm[1],lb); return }
+    if(!idMap.has(nz(lb)))idMap.set(nz(lb),mm[1]);
+    anchors.push({id:mm[1],label:lb,round:roundKey(rest.slice(rest.indexOf(lb)+lb.length)),time:x?x[1].padStart(2,"0")+"h"+x[2]:""});
+  });
+  const flat=d.body.textContent.replace(/\s+/g," ");
+  const H=[...flat.matchAll(/R[ée]union\s*N?°?\s*(\d+)\s*:?\s*((?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+\d{1,2}\s+[A-Za-zÀ-ÿ]+)?/gi)]
+    .map(x=>({i:x.index,name:"Réunion "+x[1]+(x[2]?" · "+x[2].trim():"")}));
+  const lines=[], seen=new Set();
+  const addLine=(label,round,time,grp)=>{const k=nz(label)+"|"+round+"|"+time; if(seen.has(k))return; seen.add(k); lines.push({label,round,time,grp})};
+  for(const x of flat.matchAll(new RegExp("(\\d{1,2})h(\\d{2})\\s*[-–]\\s*"+EVRX,"gi"))){
+    const label=x[3].replace(/\s+/g," ").trim(); if(!isT(label))continue;
+    const end=x.index+x[0].length, tail=flat.slice(end,end+70).split(/\d{1,2}h\d{2}/)[0];
+    let g="Programme"; for(const hh of H){if(hh.i<x.index)g=hh.name;else break}
+    addLine(label,roundKey(tail),x[1].padStart(2,"0")+"h"+x[2],g);
+  }
+  if(!lines.length)anchors.forEach(a=>addLine(a.label,a.round,a.time,H.length?H[H.length-1].name:"Programme"));
+  const labels=[...new Set(lines.map(l=>l.label))];
+  anchors.forEach(a=>{if(!labels.some(l=>nz(l)===nz(a.label)))labels.push(a.label)});
+  const keys=new Set();
+  labels.forEach(lb=>{
+    const id=idMap.get(nz(lb))||null, key=id||("n:"+nz(lb)), old="n:"+nz(lb); keys.add(key);
+    if(id&&EV[old]&&!EV[id]){EV[id]=EV[old];EV[id].id=id}
+    if(id&&EV[old])delete EV[old];
+    if(!EV[key])EV[key]={id,label:lb,ep:epKey(lb),rel:isRel(lb),sx:sexeDe(lb),rows:[],t:0,n:0,rk:{}};
+    EV[key].id=id;
+  });
+  Object.keys(EV).forEach(k=>{if(!keys.has(k))delete EV[k]});
+  oth.forEach((lb,id)=>{ if(!m.EVX[id])m.EVX[id]={id,label:lb,ep:null,rel:false,sx:sexeDe(lb),rows:[],t:0,n:0,rk:{}} });
+  m.PL=lines.map((l,i)=>{const id=idMap.get(nz(l.label))||null;return Object.assign({},l,{ek:id||("n:"+nz(l.label)),order:i})});
+  return m.PL.length;
+}
+/* Ligne individuelle : "1 NOM Prénom 2009 FRA CLUB 01:07.67 [passages] 1088 pts" */
+const TM="(?:\\d{1,2}:){0,2}\\d{1,2}\\.\\d{2}";
+const RX=new RegExp("^(?:(?:\\d+|---)\\.?\\s+)?(.+?)\\s+\\(?((?:19|20)\\d\\d)\\)?\\s+([A-Za-z]{3})\\s+(.+?)\\s+("+TM+")(?![\\d:.])(?:.*?)(\\d+)\\s*pts");
+const RX2=new RegExp("^(?:(?:\\d+|---)\\.?\\s+)?(.+?)\\s+\\(?((?:19|20)\\d\\d)\\)?\\s+(.+?)\\s+("+TM+")(?![\\d:.])(?:.*?)(\\d+)\\s*pts");
+const DISP={}; CFG.CLUBS.forEach(c=>DISP[nz(c)]=c);
+const CLUBS=new Set(Object.keys(DISP));
+function parseLine(txt){
+  let m=txt.match(RX);
+  if(m){let c=m[4].trim();const full=(m[3]+" "+c).trim();
+    if(!CLUBS.has(nz(c))&&CLUBS.has(nz(full)))c=full;
+    return {nom:m[1].trim(),an:+m[2],club:c,t:m[5],pts:+m[6]}}
+  m=txt.match(RX2);
+  if(m){let c=m[3].trim();if(!CLUBS.has(nz(c))&&CLUBS.has(nz(c.replace(/^[A-Za-z]{3}\s+/,""))))c=c.replace(/^[A-Za-z]{3}\s+/,"");
+    return {nom:m[1].trim(),an:+m[2],club:c,t:m[4],pts:+m[5]}}
+  return null;
+}
+/* Ligne de relais : "1 CLUB (FRA) 04:05.12 [passages] 1088 pts" -> le club est repéré par son nom connu, sinon par le texte avant le temps */
+const RXT=new RegExp("("+TM+")(?![\\d:.])");
+function parseRelayLine(txt){
+  const mt=txt.match(RXT), pm=txt.match(/(\d+)\s*pts/); if(!mt||!pm)return null;
+  const head=txt.slice(0,mt.index), Hn=nz(head); let best=null;
+  for(const k of CLUBS){ if(Hn.includes(k)&&(!best||k.length>best.length))best=k }
+  let club=best?DISP[best]:head.replace(/^(?:(?:\d+|---)\.?\s+)?/,"").replace(/\s*\(?\b[A-Za-z]{3}\b\)?\s*$/,"").trim();
+  if(!club)return null;
+  return {club,t:mt[1],pts:+pm[1]};
+}
+/* texte de la ligne équipe situé entre le temps final et les points : le 1er nageur peut s'y trouver */
+function preTxt(t){const mt=t.match(RXT),pm=t.match(/(\d+)\s*pts/); if(!mt||!pm||pm.index<=mt.index)return ""; return t.slice(mt.index+mt[1].length,pm.index)}
+function parseEvent(h,ev,yr){
+  const d=doc(h), rows=[]; ev.cand=0; ev.bad=[]; ev.rk={};
+  if(!ev.sx){ev.sx=sexeDe(d.body.textContent.slice(0,2000))}
+  const PT=/\d+\s*pts/;
+  const trs=[...d.querySelectorAll("tr")];
+  const txtOf=tr=>[...tr.children].map(c=>c.textContent.replace(/\s+/g," ").trim()).filter(x=>x!=="").join(" ");
+  const has=new Map(); trs.forEach(tr=>{const t=txtOf(tr);has.set(tr,{t,p:PT.test(t)})});
+  const leaf=new Set(); trs.forEach(tr=>{if(has.get(tr).p&&![...tr.querySelectorAll("tr")].some(x=>has.get(x).p))leaf.add(tr)});
+  const seenK=new Set(); let cur="", lastTeam=null;
+  const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+  for(let nd=tw.nextNode();nd;nd=tw.nextNode()){
+    if(nd.nodeType===3){
+      const tr=nd.parentElement&&nd.parentElement.closest("tr"); if(tr&&leaf.has(tr))continue;
+      const tx=nd.nodeValue.replace(/\s+/g," ").trim();
+      if(ev.rel&&lastTeam&&tx)lastTeam.extra+=" "+tx;
+      if(tx&&tx.length<170&&/(S[ée]ries?|Finale|Demi|(^|\D)1\/2)/i.test(tx)){const k=roundKey(tx); if(k)cur=k}
+      continue;
+    }
+    if(!leaf.has(nd))continue;
+    ev.cand++;
+    const o=has.get(nd);
+    if(ev.rel){
+      const m=parseRelayLine(o.t);
+      if(!m){if(ev.bad.length<3)ev.bad.push(o.t.slice(0,140));continue}
+      const k=m.club+"|"+m.t+"|"+m.pts+"|"+cur; if(seenK.has(k)){lastTeam=null;continue} seenK.add(k);
+      lastTeam={ep:ev.ep,rel:true,nom:m.club,an:0,sx:ev.sx,club:m.club,yr:yr,pts:m.pts,t:m.t,rd:cur,sw:null,_tail:preTxt(o.t)+" "+o.t.replace(/^.*?\d+\s*pts/,""),extra:""};
+      rows.push(lastTeam);
+      ev.rk[cur]=(ev.rk[cur]||0)+1;
+      continue;
+    }
+    const m=parseLine(o.t);
+    if(!m){if(ev.bad.length<3)ev.bad.push(o.t.slice(0,140));continue}
+    const k=m.nom+"|"+m.an+"|"+m.club+"|"+m.pts+"|"+cur; if(seenK.has(k))continue; seenK.add(k);
+    rows.push({ep:ev.ep,nom:m.nom,an:m.an,sx:ev.sx,club:m.club,yr:yr,pts:m.pts,t:m.t,rd:cur});
+    ev.rk[cur]=(ev.rk[cur]||0)+1;
+  }
+  rows.forEach(r=>{if(r.rel){r.sw=parseSwimmers(r._tail+" "+(r.extra||""));delete r._tail;delete r.extra}});
+  ev.cand=Math.max(ev.cand,rows.length);
+  return rows;
+}
+async function loadEvent(m,ev){
+  const h=await G(urlR(m,"&go=epreuve&epreuve="+ev.id));
+  ev.rows=parseEvent(h,ev,m.YR); ev.t=Date.now(); ev.n=ev.rows.length;
+}
+/* Page "structure" LiveFFN : liste des clubs -> page club -> nageurs (classe resStructureIndividu1 = gars/bleu, 2 = filles/rouge) */
+async function loadStructure(m){
+  const d0=doc(await G(urlR(m,"&go=detail&action=structure")));
+  const ids=[...new Set([...d0.querySelectorAll("a")].map(a=>(a.getAttribute("href")||"").match(/structure=(\d+)/)).filter(Boolean).map(x=>x[1]))];
+  if(!ids.length)throw new Error("structure : aucun club");
+  const mp=m.SXMAP=m.SXMAP||{}; let n=0, i=0;
+  const w=async()=>{while(i<ids.length){const id=ids[i++];
+    try{const d=doc(await G(urlR(m,"&go=detail&action=structure&structure="+id)));
+      d.querySelectorAll("td.resStructureIndividu1,td.resStructureIndividu2").forEach(td=>{
+        const t=td.textContent.replace(/\s+/g," ").trim(), y=t.match(/^(.+?)\s*\(?((?:19|20)\d\d)\)?(?!\d)/); if(!y)return;
+        mp[swKey(y[1].trim(),+y[2])]=td.className.indexOf("Individu2")>=0?"F":"M"; n++});
+    }catch(e){m.stErr=e.message}}};
+  await Promise.all(Array.from({length:2},w));
+  if(n>0){m.stOk=true;m.stN=n}
+}
+async function pool(m,list,k){
+  let i=0; const w=async()=>{while(i<list.length){const e=list[i++];try{await loadEvent(m,e)}catch(x){m.errs.push(e.label+" : "+x.message)}}};
+  await Promise.all(Array.from({length:k},w));
+}
+
+/* ---------- calcul + cache ---------- */
+function computeM(m){
+  const rows=[]; Object.values(m.EV).forEach(e=>e.rows.forEach(r=>rows.push(r)));
+  const mp=m.SXMAP=m.SXMAP||{}; for(let k=1;k<=NM;k++)if(M[k]!==m&&M[k].SXMAP)for(const q in M[k].SXMAP)if(!(q in mp))mp[q]=M[k].SXMAP[q];
+  rows.concat(...Object.values(m.EVX).map(e=>e.rows)).forEach(r=>{if(!r.rel&&(r.sx==="F"||r.sx==="M"))mp[swKey(r.nom,r.an)]=r.sx});
+  rows.forEach(r=>{if(r.rel)r.chk=checkRelay((RULES[m.n]||{})[r.ep],r.sw,mp,m.YR,r.ep)});
+  m.res=computeManche(rows,{clubs:CFG.CLUBS,order:TG[m.n]||[],all:ALL,excl:EXCL.filter(x=>x.m===m.n)}); m.res.nbRes=rows.length;
+}
+const lastCode=()=>{let l=0;for(let n=1;n<=NM;n++)if(M[n].code)l=n;return l};
+function saveCache(m){
+  try{
+    const evs=Object.values(m.EV).map(e=>({id:e.id,label:e.label,ep:e.ep,rel:!!e.rel,sx:e.sx,n:e.n,cand:e.cand||0,rows:e.rows.map(r=>[r.nom,r.an,r.club,r.pts,r.t,r.rd,r.sw?r.sw.map(x=>[x.n,x.an]):null])}));
+    ls("cache_"+m.code,JSON.stringify({v:3,info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
+  }catch(e){}
+}
+function restoreCache(m){
+  try{
+    const c=JSON.parse(ls("cache_"+m.code)||"null"); if(!c||!c.pl||c.v!==3)return false;
+    m.YR=c.yr; m.info=c.info||null; m.EV={}; m.PL=c.pl; m.SXMAP=c.sx||{}; m.EVX={};
+    c.evs.forEach(e=>{const rk={};e.rows.forEach(r=>{rk[r[5]||""]=(rk[r[5]||""]||0)+1});
+      m.EV[e.id||("n:"+nz(e.label))]={id:e.id,label:e.label,ep:e.ep,rel:e.rel,sx:e.sx,n:e.n,cand:e.cand,bad:[],t:0,rk,
+      rows:e.rows.map(r=>({ep:e.ep,rel:e.rel,nom:r[0],an:r[1],sx:e.sx,club:r[2],yr:c.yr,pts:r[3],t:r[4],rd:r[5],sw:r[6]?r[6].map(x=>({n:x[0],an:x[1]})):null}))}});
+    computeM(m); m.loaded=true; m.final=!Object.values(m.EV).some(e=>e.rows.some(r=>r.rel&&r.chk&&r.chk.v==="?")); return true;
+  }catch(e){return false}
+}
+function lineN(m,l){
+  const ev=m.EV[l.ek]; if(!ev)return 0;
+  const useR=Object.keys(ev.rk||{}).some(k=>k!=="");
+  return (useR&&l.round)?(ev.rk[l.round]||0):ev.n;
+}
+async function refreshManche(m,full){
+  if(!m.code||m.final||m.busy)return; m.busy=true; m.errs=[];
+  try{
+    await loadIndex(m);
+    const all=Object.values(m.EV);
+    const order={}; (m.PL||[]).forEach(l=>{if(!(l.ek in order))order[l.ek]=l.order});
+    all.sort((a,b)=>(order[a.id||("n:"+nz(a.label))]||0)-(order[b.id||("n:"+nz(b.label))]||0));
+    const pend=new Set((m.PL||[]).filter(l=>!lineN(m,l)).map(l=>l.ek));
+    const doFull=full||m.cyc%10===0;
+    const last=all.filter(e=>e.n>0).slice(-4);
+    const todo=(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id);
+    const needSx=Object.values(RULES[m.n]||{}).some(r=>r.par);
+    if(needSx&&(doFull||!m.stOk)){try{await loadStructure(m)}catch(e){m.stErr=e.message}}
+    const ex=needSx&&!m.stOk&&Date.now()>=BLOCK?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // secours : si la page structure est illisible, le sexe vient des courses individuelles Dames/Messieurs
+    await pool(m,todo.concat(ex),5);
+    m.cyc++; m.loaded=true; m.lastOk=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    computeM(m);
+    const evDone=all.filter(e=>e.n>0).length, linesDone=(m.PL||[]).filter(l=>lineN(m,l)>0).length;
+    const cnt=m.res.nbRes;
+    if(all.length&&evDone===all.length){
+      const past=m.n<lastCode();
+      if(past||(linesDone===m.PL.length&&cnt===m.prevCount)){m.final=true;saveCache(m)}
+      m.prevCount=cnt;
+    }else m.prevCount=-1;
+  }catch(e){m.errs.push(e.message)}
+  m.busy=false; render();
+}
+function applyCodes(){
+  const c=codes();
+  for(let n=1;n<=NM;n++){const m=M[n]; if(m.code!==c[n]){Object.assign(m,{code:c[n],stOk:false,EV:{},EVX:{},SXMAP:{},PL:[],res:null,final:false,cyc:0,loaded:false,prevCount:-1,errs:[]}); if(m.code)restoreCache(m)}}
+}
+
+/* ---------- affichage ---------- */
+function pickSel(){
+  if(PICKED&&SEL)return SEL;
+  let best=0; for(let n=1;n<=NM;n++){const m=M[n];if(m.code&&m.res&&Object.values(m.EV).some(e=>e.n>0))best=n}
+  if(!best)for(let n=1;n<=NM;n++)if(M[n].code)best=n;
+  return best||1;
+}
+function ordMap(){const o={};for(let n=1;n<=NM;n++){const r=M[n].res;if(M[n].code&&r){r.clubs.forEach(c=>{o[c.key]=c.rang});break}}return o}
+function barMap(n){const o={};const r=M[n].res;if(r)r.clubs.forEach(c=>o[c.key]=c.bar);return o}
+function render(){
+  const sel=SEL&&PICKED?SEL:pickSel(); SEL=sel;
+  const ns=[1,2,3,4,5,6];
+  $("mt").innerHTML=ns.map(n=>`<button class="${sel===n?"on":""}" ${M[n].code?"":"disabled"} data-n="${n}">M${n}</button>`).join("")+`<button class="g ${sel==="G"?"on":""}" data-n="G">Général</button>`;
+  $("mt").querySelectorAll("button:not([disabled])").forEach(b=>b.onclick=()=>{PICKED=true;SEL=b.dataset.n==="G"?"G":+b.dataset.n;render()});
+  $("sub").textContent=sel==="G"?"Classement général":"Manche "+sel;
+  $("tabs").style.display="none";
+  const inf=sel!=="G"&&M[sel].info;
+  if(inf&&(inf.name||inf.lieu||inf.date)){
+    const l2=[inf.lieu?"📍 "+inf.lieu:"",inf.bassin].filter(Boolean).join(" · ");
+    $("info").innerHTML=(inf.name?`<b>${esc(inf.name)}</b>`:"")+(l2?`<span>${esc(l2)}</span>`:"")+(inf.date?`<span>📅 ${esc(inf.date)}</span>`:"");
+    $("info").hidden=false;
+  }else $("info").hidden=true;
+  if(sel==="G")renderGeneral(); else renderManche(sel);
+  renderCtl();
+}
+function renderGeneral(){
+  $("sorts").style.display="none"; $("detw").style.display="none"; $("tlw").style.display="none";
+  const ns=[]; for(let n=1;n<=NM;n++)if(M[n].code)ns.push(n);
+  const clubs=new Map(), order={};
+  ns.forEach(n=>{const r=M[n].res; if(!r)return; r.clubs.forEach(c=>{if(!clubs.has(c.key))clubs.set(c.key,{key:c.key,club:c.club,b:{},tot:0}); if(!(c.key in order))order[c.key]=c.rang})});
+  ns.forEach(n=>{const bm=barMap(n); clubs.forEach(c=>{c.b[n]=M[n].res?(bm[c.key]||0):null})});
+  const L=[...clubs.values()];
+  L.forEach(c=>{c.sig=ns.reduce((a,n)=>a+(c.b[n]||0),0); c.tot=ns.reduce((a,n)=>a+(M[n].res?((M[n].res.clubs.find(x=>x.key===c.key)||{}).tot||0):0),0)});
+  L.sort((a,b)=>b.sig-a.sig||(order[a.key]-order[b.key]));
+  const cols="24px minmax(60px,1fr) repeat("+ns.length+",minmax(18px,26px)) minmax(34px,40px)";
+  $("hdr").style.setProperty("--cols",cols);
+  $("th").innerHTML=`<span>#</span><span>Club</span>`+ns.map(n=>`<span>M${n}</span>`).join("")+`<span>Σ</span>`;
+  $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span>${ns.map(n=>`<span class="mb">${c.b[n]==null?"…":c.b[n]}</span>`).join("")}<b>${c.sig}</b></div>`).join("")||`<div class="r"><span></span><span class="c">Chargement…</span></div>`;
+  const load=ns.map(n=>`M${n} ${M[n].res?(M[n].final?"✔":"⟳"):"…"}`).join(" · ");
+  $("st").innerHTML=`${esc(load)}<br>Σ = total des points de classement des manches (M = points de classement de chaque manche).`;
+}
+function renderManche(n){
+  const m=M[n], res=m.res, catSel=CATSEL;
+  $("sorts").style.display=""; $("detw").style.display=""; $("tlw").style.display="";
+  const isT=catSel==="T";
+  $("hdr").style.setProperty("--cols",isT?"34px minmax(0,1fr) minmax(44px,52px) minmax(30px,34px) minmax(34px,44px)":"26px minmax(0,1fr) 70px");
+  $("sorts").style.display=isT?"":"none";
+  $("sorts").innerHTML=`<button class="${SORT==="manche"?"on":""}" data-s="manche">En direct</button><button class="${SORT==="saison"?"on":""}" data-s="saison">Saison</button>`;
+  $("sorts").querySelectorAll("button").forEach(b=>b.onclick=()=>{SORT=b.dataset.s;ls("sort",SORT);render()});
+  const clubs=res?res.clubs:[];
+  const cum={}; for(let k=1;k<=n;k++){const bm=barMap(k);for(const key in bm)cum[key]=(cum[key]||0)+bm[key]}
+  clubs.forEach(c=>c.saison=cum[c.key]||0);
+  const OM=ordMap();
+  let L=clubs.slice();
+  if(!isT)L.sort((a,b)=>(b.sc[catSel]||0)-(a.sc[catSel]||0)||(OM[a.key]-OM[b.key]));
+  else if(SORT==="saison")L.sort((a,b)=>b.saison-a.saison||(OM[a.key]-OM[b.key]));
+  const sais=isT&&SORT==="saison";
+  // places gagnées / perdues au classement saison par rapport à la manche précédente
+  if(sais){
+    const pm=M[n-1], okPrev=n>1&&pm&&pm.res;
+    if(okPrev){
+      const cumP={}; let full=true;
+      for(let k=1;k<n;k++){if(!M[k].code||!M[k].res){full=false;break} const bm=barMap(k);for(const key in bm)cumP[key]=(cumP[key]||0)+bm[key]}
+      if(full){
+        const LP=L.slice().sort((a,b)=>(cumP[b.key]||0)-(cumP[a.key]||0)||(OM[a.key]-OM[b.key]));
+        L.forEach((c,i)=>{c.dl=LP.indexOf(c)+1-(i+1)});
+      }
+    }
+  }
+  const dTxt=c=>{ if(c.dl===undefined)return n===1?"–":"…"; return c.dl>0?`<span class="up">+${c.dl}</span>`:c.dl<0?`<span class="dn">${c.dl}</span>`:`<span class="eq">=</span>`};
+  const empty=`<div class="r"><span></span><span class="c">${m.code?"Chargement…":"Pas de code pour cette manche"}</span></div>`;
+  if(isT){
+    $("th").innerHTML=`<span>#</span><span>Club</span><span>${sais?"Places":"Pts"}</span><span>Bar.</span><span>Σ</span>`;
+    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${(!sais&&c.rx)||i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
+  }else{
+    $("th").innerHTML=`<span>#</span><span>Club</span><span>Pts</span>`;
+    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span><b>${c.sc[catSel]||0}</b></div>`).join("")||empty;
+  }
+  const nc="", unv="";   // relais non conformes / non vérifiés : calcul interne, volontairement non affiché
+  const hors=res&&res.hors.length?` · <b class="warn">Hors classement : ${esc(res.hors.slice(0,4).join(", "))}${res.hors.length>4?"…":""}</b>`:"";
+  $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length&&!(res&&res.nbRes>0)?` · <b class="warn">${/403|429/.test(m.errs.join())?"LiveFFN limite momentanément les accès · nouvel essai automatique":esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
+  // détail des performances (toujours le détail complet du club)
+  $("det").innerHTML=L.map((c,i)=>{
+    const op=OPENC[c.key]===true;
+    let h=`<div class="dc"><div class="dh" data-k="${esc(c.key)}"><span>${op?"▾":"▸"} ${i+1}. ${esc(c.club)}</span><span>${isT?c.tot:(c.sc[catSel]||0)} pts</span></div>`;
+    if(op)CATS.forEach(([ck,cn])=>{
+      const ps=c.det.filter(x=>x.cat===ck); if(ck==="REL"&&!ps.length)return;
+      h+=`<div class="dk"><span>${cn}</span><span>${c.sc[ck]||0}</span></div>`;
+      h+=ps.length?ps.map((x,j)=>`<div class="pf"><span class="k">${j+1}</span><span class="nm">${esc(x.nom)}<span class="ep">${esc(x.ep.replace("X","x"))} · ${esc(x.t||"")}</span></span><span class="pp">${x.p}</span></div>`).join(""):`<div class="pf"><span></span><span class="ep">Aucune performance</span></div>`;
+    });
+    return h+`</div>`;
+  }).join("");
+  $("det").querySelectorAll(".dh").forEach(x=>x.onclick=()=>{OPENC[x.dataset.k]=!(OPENC[x.dataset.k]===true);render()});
+  // épreuves ciblées de la manche : une ligne par passage au programme
+  const PL=(m.PL||[]), nEv=PL.length, done=PL.map(l=>lineN(m,l));
+  const nDone=done.filter(x=>x>0).length, nxtI=done.findIndex((x,i)=>x===0&&!((m.EV[PL[i].ek]||{}).cand>0&&(m.EV[PL[i].ek]||{}).n===0)), pct=nEv?Math.round(100*nDone/nEv):0;
+  $("legend").innerHTML=`<div class="ret">Retenues : ${esc((TG[n]||[]).join(" · ").replace(/X/g,"x"))}</div><div class="big"><b>${nDone}</b> / ${nEv} épreuves prises en compte</div><div class="pg"><i style="width:${pct}%"></i></div>`;
+  const groups=[]; PL.forEach((l,i)=>{let g=groups[groups.length-1];if(!g||g.name!==l.grp){g={name:l.grp,ev:[]};groups.push(g)}g.ev.push(i)});
+  let h="";
+  groups.forEach(g=>{
+    const dn=g.ev.filter(i=>done[i]>0).length, full=dn===g.ev.length, key=n+"|"+g.name;
+    const open=(key in OPEN)?OPEN[key]:!full;
+    h+=`<div class="gp"><div class="gh2 ${full?"fin":""}" data-g="${esc(key)}"><span>${open?"▾":"▸"} ${esc(g.name)}</span><span>${full?"✔ terminée":dn+" / "+g.ev.length}</span></div>`;
+    if(open)g.ev.forEach(i=>{
+      const l=PL[i], e=m.EV[l.ek]||{}; let c,t;
+      if(done[i]>0){c="ok";t=`✔ Prise en compte · ${done[i]} ${e.rel?"équipe":"nageur"}${done[i]>1?"s":""}`}
+      else if(e.cand>0&&e.n===0){c="bad";t=`⚠ Résultats présents mais non lus (${e.cand} lignes)`}
+      else if(m.final){c="fu";t="Aucun résultat publié"}
+      else if(i===nxtI){c="nx";t="⏳ Prochaine épreuve"}
+      else{c="fu";t="À venir"}
+      h+=`<div class="tv ${c}"><span class="m">${esc(l.time||"")}</span><span class="l">${esc(l.label)}${l.round?" · "+esc(l.round):""}<small2>${t}</small2></span></div>`;
+    });
+    h+=`</div>`;
+  });
+  $("tl").innerHTML=h||`<div style='color:var(--mu);padding:4px'>${m.loaded?"Aucune épreuve ciblée trouvée au programme de cette compétition":"Aucune épreuve lue"}</div>`;
+  $("tl").querySelectorAll(".gh2").forEach(x=>{x.onclick=()=>{const k=x.dataset.g,gr=groups.find(z=>n+"|"+z.name===k),full=gr.ev.every(i=>done[i]>0);OPEN[k]=!((k in OPEN)?OPEN[k]:!full);render()}});
+  const evs=Object.values(m.EV);
+  const bad=evs.filter(e=>e.bad&&e.bad.length);
+  $("diag").innerHTML=bad.length?`<b class="warn">Lignes non lues :</b><br>`+bad.slice(0,4).map(e=>esc(e.label)+" → "+esc(e.bad[0])).join("<br>"):"";
+}
+
+/* ---------- zone de configuration (discrète) ---------- */
+function renderCtl(){const el=$("czm"); if(el)el.textContent=ALL?"Mode ?all=1 : tous les clubs sont classés":""}
+function initCtl(){
+  const c=codes();
+  $("czi").innerHTML=[1,2,3,4,5,6].map(n=>`<label>M${n}<input inputmode="numeric" data-n="${n}" value="${esc(c[n]||"")}"></label>`).join("");
+  $("czb").onclick=()=>{const p=$("czp");p.hidden=!p.hidden};
+  const read=()=>{const o={};$("czi").querySelectorAll("input").forEach(i=>o[i.dataset.n]=i.value.trim());return o};
+  $("czt").onclick=()=>{const o=read(),diff={};for(const k in o)if(o[k]!==CODES_DEF[k])diff[k]=o[k];ls("codes",Object.keys(diff).length?JSON.stringify(diff):null);location.reload()};
+  $("czc").onclick=()=>{const t=JSON.stringify(read());try{navigator.clipboard.writeText(t).then(()=>alert("Config copiée :\n"+t),()=>prompt("Copie cette ligne",t))}catch(x){prompt("Copie cette ligne",t)}};
+  $("czr").onclick=()=>{ls("codes",null);location.reload()};
+}
+async function boot(){
+  if(UP.get("shot"))document.body.classList.add("shot");
+  applyCodes(); initCtl();
+  const w=+UP.get("m")||0; if(w>=1&&w<=NM&&M[w].code){SEL=w;PICKED=true}
+  render();
+  const order=[]; for(let n=NM;n>=1;n--)if(M[n].code&&!M[n].final)order.push(M[n]);
+  let tick=0; setInterval(()=>{if(document.hidden)return; tick++; for(let n=1;n<=NM;n++)if(n===SEL||tick%4===0)refreshManche(M[n])},45000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()>=BLOCK)for(let n=1;n<=NM;n++)if(n===SEL)refreshManche(M[n])});
+  for(const m of order){await refreshManche(m,true)}
+}
+if(typeof window!=="undefined"&&!window.__TEST__)boot();
+</script></body></html>
