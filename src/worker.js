@@ -26,9 +26,9 @@ export default {
       }
       const path = url.pathname.slice(5);
       if (!path.startsWith("cgi-bin/")) return new Response("Introuvable", { status: 404 });
-      // LiveFFN (derrière Cloudflare) bloque parfois les requêtes issues de Workers (403) : on passe d'abord
-      // par un relais Netlify (redirection /ffn/* -> liveffn.com), puis en direct si Netlify échoue.
-      const bases = [(env.FFN_BASE || "https://suivicompe.netlify.app/ffn/"), "https://www.liveffn.com/"];
+      // LiveFFN (derrière Cloudflare) bloque parfois les requêtes issues de Workers (403).
+      // Si FFN_BASE est défini (relais Vercel, voir relay/README.md), on passe d'abord par lui, puis en direct en secours.
+      const bases = (env.FFN_BASE ? [env.FFN_BASE] : []).concat(["https://www.liveffn.com/"]);
       const ttl = url.search.includes("action=structure") ? 600 : 20; // liste des clubs/nageurs : change peu
       let r = null, via = "", tried = [];
       for (const base of bases) {

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/ffn/:path*", "destination": "https://www.liveffn.com/:path*" }
+  ]
+}
