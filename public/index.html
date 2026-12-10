@@ -210,8 +210,12 @@ const M={};
 for(let n=1;n<=NM;n++)M[n]={n,code:"",EV:{},YR:new Date().getFullYear(),res:null,PL:[],info:null,EVX:{},SXMAP:{},final:false,cyc:0,errs:[],lastOk:"",stOk:false,prevCount:-1,loaded:false,busy:false};
 
 /* ---------- réseau ---------- */
+let BLOCK=0;   // LiveFFN refuse (403/429) : on arrête de l'interroger pendant quelques minutes
 async function G(u){
-  let r; for(let i=0;i<3;i++){ r=await fetch(u,{cache:"no-store"}); if(r.ok||!(r.status===403||r.status===429||r.status>=500))break; await new Promise(z=>setTimeout(z,500*(i+1))) }
+  if(Date.now()<BLOCK)throw new Error("HTTP 403");
+  let r=await fetch(u,{cache:"no-store"});
+  if(!r.ok&&(r.status===429||r.status>=500)){await new Promise(z=>setTimeout(z,700)); r=await fetch(u,{cache:"no-store"})}
+  if(r.status===403||r.status===429)BLOCK=Date.now()+4*60000;
   if(!r.ok)throw new Error("HTTP "+r.status);
   const b=await r.arrayBuffer();
   try{return new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){return new TextDecoder("windows-1252").decode(b)}
@@ -417,7 +421,7 @@ async function refreshManche(m,full){
     const todo=(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id);
     const needSx=Object.values(RULES[m.n]||{}).some(r=>r.par);
     if(needSx&&(doFull||!m.stOk)){try{await loadStructure(m)}catch(e){m.stErr=e.message}}
-    const ex=needSx&&!m.stOk?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // secours : si la page structure est illisible, le sexe vient des courses individuelles Dames/Messieurs
+    const ex=needSx&&!m.stOk&&Date.now()>=BLOCK?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // secours : si la page structure est illisible, le sexe vient des courses individuelles Dames/Messieurs
     await pool(m,todo.concat(ex),5);
     m.cyc++; m.loaded=true; m.lastOk=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     computeM(m);
@@ -516,7 +520,7 @@ function renderManche(n){
   }
   const nc="", unv="";   // relais non conformes / non vérifiés : calcul interne, volontairement non affiché
   const hors=res&&res.hors.length?` · <b class="warn">Hors classement : ${esc(res.hors.slice(0,4).join(", "))}${res.hors.length>4?"…":""}</b>`:"";
-  $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length&&!(res&&res.nbRes>0)?` · <b class="warn">${esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
+  $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length&&!(res&&res.nbRes>0)?` · <b class="warn">${/403|429/.test(m.errs.join())?"LiveFFN limite momentanément les accès · nouvel essai automatique":esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
   // détail des performances (toujours le détail complet du club)
   $("det").innerHTML=L.map((c,i)=>{
     const op=OPENC[c.key]===true;
@@ -574,8 +578,8 @@ async function boot(){
   const w=+UP.get("m")||0; if(w>=1&&w<=NM&&M[w].code){SEL=w;PICKED=true}
   render();
   const order=[]; for(let n=NM;n>=1;n--)if(M[n].code&&!M[n].final)order.push(M[n]);
-  setInterval(()=>{if(!document.hidden)for(let n=1;n<=NM;n++)refreshManche(M[n])},45000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)for(let n=1;n<=NM;n++)refreshManche(M[n])});
+  let tick=0; setInterval(()=>{if(document.hidden)return; tick++; for(let n=1;n<=NM;n++)if(n===SEL||tick%4===0)refreshManche(M[n])},45000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()>=BLOCK)for(let n=1;n<=NM;n++)if(n===SEL)refreshManche(M[n])});
   for(const m of order){await refreshManche(m,true)}
 }
 if(typeof window!=="undefined"&&!window.__TEST__)boot();

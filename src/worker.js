@@ -29,7 +29,7 @@ export default {
       const target = "https://www.liveffn.com/" + path + url.search;
       const ttl = url.search.includes("action=structure") ? 600 : 20; // liste des clubs/nageurs : change peu
       let r = await upstream(target, true, ttl);
-      for (let i = 1; i <= 3 && (r.status === 403 || r.status === 429 || r.status >= 500); i++) {
+      for (let i = 1; i <= 1 && (r.status === 429 || r.status >= 500); i++) {
         await new Promise((res) => setTimeout(res, 350 * i));
         const r2 = await upstream(target, false); // nouvel essai, sans cache
         if (r2.ok) { r = r2; break; }
