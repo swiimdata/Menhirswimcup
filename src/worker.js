@@ -26,19 +26,28 @@ export default {
       }
       const path = url.pathname.slice(5);
       if (!path.startsWith("cgi-bin/")) return new Response("Introuvable", { status: 404 });
-      const target = "https://www.liveffn.com/" + path + url.search;
+      // LiveFFN (derrière Cloudflare) bloque parfois les requêtes issues de Workers (403) : on passe d'abord
+      // par un relais Netlify (redirection /ffn/* -> liveffn.com), puis en direct si Netlify échoue.
+      const bases = [(env.FFN_BASE || "https://suivicompe.netlify.app/ffn/"), "https://www.liveffn.com/"];
       const ttl = url.search.includes("action=structure") ? 600 : 20; // liste des clubs/nageurs : change peu
-      let r = await upstream(target, true, ttl);
-      for (let i = 1; i <= 1 && (r.status === 429 || r.status >= 500); i++) {
-        await new Promise((res) => setTimeout(res, 350 * i));
-        const r2 = await upstream(target, false); // nouvel essai, sans cache
-        if (r2.ok) { r = r2; break; }
+      let r = null, via = "";
+      for (const base of bases) {
+        const target = base + path + url.search;
+        let rr = await upstream(target, true, ttl);
+        if (rr.status === 429 || rr.status >= 500) {
+          await new Promise((res) => setTimeout(res, 400));
+          const r2 = await upstream(target, false);
+          if (r2.ok) rr = r2;
+        }
+        r = rr; via = new URL(base).host;
+        if (rr.ok) break;
       }
       const h = new Headers();
       const ct = r.headers.get("content-type");
       if (ct) h.set("content-type", ct);
       h.set("cache-control", "no-store");
       h.set("x-upstream-status", String(r.status));
+      h.set("x-via", via);
       return new Response(r.body, { status: r.status, headers: h });
     }
     return env.ASSETS.fetch(request);
