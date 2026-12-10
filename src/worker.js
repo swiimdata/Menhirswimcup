@@ -20,6 +20,25 @@ function upstream(target, cache, ttl = 20) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/_diag") { // TEMPORAIRE : diagnostic du 403 LiveFFN
+      const T = "competition=94870&langue=fra";
+      const variants = {
+        "https www (headers navigateur)": () => upstream("https://www.liveffn.com/cgi-bin/resultats.php?" + T, false),
+        "https www (en-tetes par defaut)": () => fetch("https://www.liveffn.com/cgi-bin/resultats.php?" + T),
+        "http www": () => fetch("http://www.liveffn.com/cgi-bin/resultats.php?" + T, { headers: { "User-Agent": UA } }),
+        "https sans www": () => fetch("https://liveffn.com/cgi-bin/resultats.php?" + T, { headers: { "User-Agent": UA } }),
+        "echo en-tetes vus": () => fetch("https://httpbin.org/headers", { headers: { "User-Agent": UA } }),
+      };
+      const out = { colo: request.cf && request.cf.colo, host: url.host };
+      for (const k of Object.keys(variants)) {
+        try {
+          const r = await variants[k]();
+          const t = await r.text();
+          out[k] = { status: r.status, server: r.headers.get("server"), len: t.length, head: k.startsWith("echo") ? t.replace(/\s+/g, " ").slice(0, 600) : t.slice(0, 80).replace(/\s+/g, " ") };
+        } catch (e) { out[k] = { erreur: String(e) }; }
+      }
+      return new Response(JSON.stringify(out, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+    }
     if (url.pathname.startsWith("/ffn/")) {
       if (request.method !== "GET" && request.method !== "HEAD") {
         return new Response("Méthode non autorisée", { status: 405 });
