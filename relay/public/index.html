@@ -592,4 +592,21 @@ if(typeof window!=="undefined"&&!window.__TEST__)boot();
 <a data-h="menhirswimcup.vercel.app" href="https://menhirswimcup.vercel.app/" target="_blank" rel="noopener"><img src="https://menhirswimcup.vercel.app/icon-192.png" alt="" loading="lazy">Menhir Swim Cup</a>
 </div></nav>
 <script>document.querySelectorAll('#sccc-apps a').forEach(function(a){if(a.dataset.h===location.hostname)a.remove()});</script>
+<!-- SCCC-FOOT : même pied de page que Suivi nageur (encart, bouton Soutenir jaune, autres applis dans l'encart) -->
+<style>
+footer .ln{display:none!important}
+footer .ft{display:block!important;width:100%}
+footer .pw{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;max-width:351px!important;margin:14px auto 0!important;box-sizing:border-box;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);border-radius:18px;padding:14px 12px 12px!important;text-align:center}
+footer .pw>span{font-size:10.5px!important;letter-spacing:2px!important;text-transform:uppercase;opacity:.75}
+footer .pw>b{font:italic 700 22px/1.1 "Barlow Condensed",Impact,"Arial Narrow",sans-serif!important;white-space:nowrap;letter-spacing:.6px}
+footer .pw .kofi{display:inline-flex!important;align-items:center!important;align-self:center!important;margin:10px auto 0!important;background:#ffd23f!important;color:#0b1b3d!important;font:700 15px/1 Inter,-apple-system,"Segoe UI",sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:5px 16px 5px 5px!important;gap:8px!important;border-radius:999px!important;text-decoration:none!important;box-shadow:0 2px 6px rgba(0,0,0,.12)!important;width:auto!important;white-space:nowrap}
+footer .pw .kofi img{width:30px!important;height:30px!important;border:0!important;border-radius:50%!important;background:#fff}
+footer .pw #sccc-apps{margin:14px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(127,127,127,.22);width:100%;max-width:none!important}
+footer .pw #sccc-apps p{font-size:10.5px!important;letter-spacing:2px!important}
+footer .pw #sccc-apps div{gap:6px!important;flex-wrap:nowrap!important}
+footer .pw #sccc-apps a{width:72px!important;font-size:11.5px!important}
+footer .pw #sccc-apps img{width:46px!important;height:46px!important;border-radius:12px!important}
+footer .cpy{display:block!important;text-align:center!important;margin:10px auto 0!important;font-size:11px!important;opacity:.7}
+</style>
+<script>(function(){var f=document.querySelector("footer .pw");if(!f)return;var k=document.querySelector(".kofi");if(k&&!f.contains(k))f.appendChild(k);var n=document.getElementById("sccc-apps");if(n)f.appendChild(n);var c=document.querySelector("footer .cpy");if(c&&f.nextSibling!==c)f.parentNode.insertBefore(c,f.nextSibling)})();</script>
 </body></html>
