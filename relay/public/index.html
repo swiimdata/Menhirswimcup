@@ -583,4 +583,13 @@ async function boot(){
   for(const m of order){await refreshManche(m,true)}
 }
 if(typeof window!=="undefined"&&!window.__TEST__)boot();
-</script></body></html>
+</script><!-- SCCC-APPS : liens vers les autres applis Swim Coach Coffee Club (même bloc dans les 4 applis) -->
+<style>#sccc-apps{max-width:375px;margin:18px auto 14px;padding:0 12px;text-align:center;box-sizing:border-box}#sccc-apps p{margin:0 0 10px;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.7}#sccc-apps div{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}#sccc-apps a{width:70px;color:inherit;text-decoration:none;font-size:12px;line-height:1.2}#sccc-apps img{display:block;width:52px;height:52px;margin:0 auto 5px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.22)}</style>
+<nav id="sccc-apps" aria-label="Autres applis Swim Coach Coffee Club"><p>Nos autres applis ☕</p><div>
+<a data-h="suivicompe.netlify.app" href="https://suivicompe.netlify.app/" target="_blank" rel="noopener"><img src="https://suivicompe.netlify.app/icon-192.png" alt="" loading="lazy">Suivi compét</a>
+<a data-h="suivi-nageur.vercel.app" href="https://suivi-nageur.vercel.app/" target="_blank" rel="noopener"><img src="https://suivi-nageur.vercel.app/icon-192.png" alt="" loading="lazy">Suivi nageur</a>
+<a data-h="breizhswimseries.vercel.app" href="https://breizhswimseries.vercel.app/" target="_blank" rel="noopener"><img src="https://breizhswimseries.vercel.app/icon-192.png" alt="" loading="lazy">Breizh Swim Series</a>
+<a data-h="menhirswimcup.vercel.app" href="https://menhirswimcup.vercel.app/" target="_blank" rel="noopener"><img src="https://menhirswimcup.vercel.app/icon-192.png" alt="" loading="lazy">Menhir Swim Cup</a>
+</div></nav>
+<script>document.querySelectorAll('#sccc-apps a').forEach(function(a){if(a.dataset.h===location.hostname)a.remove()});</script>
+</body></html>
