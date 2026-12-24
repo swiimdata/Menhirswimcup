@@ -7,10 +7,7 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 30%
 main{width:100%;max-width:460px;padding:12px max(8px,env(safe-area-inset-right)) 24px max(8px,env(safe-area-inset-left))}
 h1{font:italic 800 clamp(30px,10.2vw,46px)/.95 "Barlow Condensed",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff 0,var(--tq2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 #tag{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--au);font:italic 700 17px "Barlow Condensed",sans-serif;letter-spacing:2px;margin:6px 0 2px;text-transform:uppercase}
-.pw{display:inline-flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.pw span{font-size:15px;color:var(--mu2);letter-spacing:1.5px;text-transform:uppercase}.pw b{white-space:nowrap;font:italic 700 24px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.8px;color:var(--tx)}.pw em{font-style:normal}
-.kofi{display:flex;align-items:center;justify-content:center;align-self:stretch;gap:8px;margin-top:12px;padding:4px 14px 4px 4px;border-radius:999px;background:#0b1b3d;color:#fff;text-decoration:none;white-space:nowrap;font:italic 700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.4px;box-shadow:0 2px 8px rgba(11,27,61,.35)}.kofi img{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid #ffd23f}
 .cpy{display:block;flex:1;margin:10px 0 0;text-align:center;font-size:12px;color:var(--mu2)}
-.ft{display:flex;align-items:center;justify-content:center;gap:12px}.lg{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:50%;background:#ecf6f8;box-shadow:0 2px 0 rgba(0,0,0,.3)}.lg img{height:40px;width:auto;display:block}
 .wave{height:14px;margin:2px 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%237ff0e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 14px;opacity:.75}
 #sub{width:max-content;max-width:calc(100% - 4px);text-align:center;margin:6px auto 10px;background:linear-gradient(180deg,#ffe27a,#ffb703);color:#3a2800;font:italic 800 clamp(21px,6.8vw,26px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:5px clamp(12px,5vw,20px) 4px;border-radius:999px;box-shadow:0 3px 0 #b3760b,0 6px 14px rgba(0,0,0,.3)}
 #info{margin:0 0 10px;padding:7px 10px;text-align:center;background:var(--p1);border:1px solid rgba(34,211,197,.55);border-radius:14px;line-height:1.3}
@@ -23,7 +20,7 @@ h1{font:italic 800 clamp(30px,10.2vw,46px)/.95 "Barlow Condensed",Impact,sans-se
 #sorts{display:flex;gap:4px;margin-bottom:8px}
 #sorts button{flex:1;padding:5px;border:1px solid var(--ln);border-radius:999px;background:none;color:var(--mu);font:600 15px Barlow}
 #sorts button.on{background:var(--tq);color:#033b3a;border-color:var(--tq)}
-.rope,#hdr::before,footer .ln{content:"";display:block;height:10px;background:radial-gradient(circle at 7px 5px,var(--red) 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,radial-gradient(circle at 21px 5px,#fff 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 1px no-repeat}
+.rope,#hdr::before{content:"";display:block;height:10px;background:radial-gradient(circle at 7px 5px,var(--red) 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,radial-gradient(circle at 21px 5px,#fff 0 4px,transparent 4.5px) 0 0/28px 10px repeat-x,linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 1px no-repeat}
 #hdr::before{margin-bottom:4px}
 #th,.r{display:grid;grid-template-columns:var(--cols,44px minmax(0,1fr) 52px 34px 44px);gap:2px;align-items:center;padding:4px 6px;font-size:15px}
 #th{color:var(--tq2);font:italic 700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px}
@@ -54,7 +51,6 @@ small2{display:block;font-weight:400;font-size:15px}
 .pf{display:grid;grid-template-columns:20px 1fr auto;gap:4px;padding:3px 4px;border-bottom:1px solid var(--p1);font-size:15px}
 .pf .k{color:var(--mu2)}.pf .nm{font-weight:600}.pf .ep{display:block;color:var(--mu);font-weight:400}.pf .pp{font-weight:700;text-align:right;color:var(--au2)}
 footer{margin-top:22px;text-align:left;padding-bottom:64px}
-footer .ln{margin-bottom:14px}
 #cz{margin-top:26px}#czb{color:rgba(255,255,255,.14);cursor:pointer;font-size:15px;user-select:none}
 #czp{margin-top:8px;color:var(--mu);font-size:15px}
 #czp label{display:flex;align-items:center;gap:8px;margin:4px 0}#czp label{color:#e3f7fa}
@@ -72,8 +68,41 @@ body.shot h2,body.shot #legend,body.shot #tl,body.shot #st,body.shot small,body.
 <div id="st"></div>
 <div id="tlw"><h2>Épreuves prises en compte</h2><div id="legend"></div><div id="tl"></div><div id="diag"></div></div>
 <small>Pts = total de la manche : les 3 meilleures performances de chaque club par épreuve, dans chacune des 4 catégories (U13 filles, U13 gars, 14 ans et + filles, 14 ans et + gars) + les relais. Bar. = points de classement de la manche (12 · 10 · 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1). Σ = cumul sur la saison. Classement provisoire tant que les épreuves ne sont pas toutes nagées. Seuls les résultats publiés sur ffnatation.fr font foi.</small>
-<footer><span class="ln"></span><div class="ft"><div class="pw"><span>Propulsé par</span><b>Swim Coach Coffee Club <em>☕</em></b><a class="kofi" href="https://ko-fi.com/swimcoachcoffeeclub" target="_blank" rel="noopener"><img src="/kofi.png" alt="">Soutenir l’appli</a></div></div>
-<a class="insta" href="https://www.instagram.com/swimcoachcoffeeclub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@swimcoachcoffeeclub</a><div class="ft"><small class="cpy">© 2026 Swim Coach Coffee Club – tous droits réservés</small></div><small class="cpy" id="ver"></small>
+<footer>
+<!-- SCCC-FOOT : pied de page commun aux 4 applis Swim Coach Coffee Club (bloc identique partout, autonome, suit les couleurs de l'appli) -->
+<style>
+#sccc-foot{box-sizing:border-box;width:100%;max-width:375px;margin:18px auto 0;padding:0 12px;color:inherit;font:500 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;text-transform:none;letter-spacing:0}
+#sccc-foot *{box-sizing:border-box}
+#sccc-foot::before{content:"";display:block;width:200px;height:6px;margin:0 auto 14px;background:radial-gradient(circle at 5px 3px,#58C6F0 2.5px,transparent 2.9px) 0 0/40px 6px,radial-gradient(circle at 15px 3px,#8b98a8 2.5px,transparent 2.9px) 0 0/40px 6px,radial-gradient(circle at 25px 3px,#F26B2A 2.5px,transparent 2.9px) 0 0/40px 6px,radial-gradient(circle at 35px 3px,#E8468A 2.5px,transparent 2.9px) 0 0/40px 6px}
+#sccc-foot a{color:inherit;text-decoration:none;margin:0;padding:0;border:0;background:none}
+#sccc-foot p{margin:0 0 9px;color:inherit;font:inherit;opacity:.8}
+#sccc-foot .sf-t{margin:18px 0 9px}
+#sccc-foot .sf-kf{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;background:#FFD43B;color:#0B0B0D;font-size:15px;font-weight:800;line-height:22px;white-space:nowrap;transform:skewX(-10deg)}
+#sccc-foot .sf-kf svg{display:block;flex:none;width:24px;height:24px;transform:skewX(10deg)}
+#sccc-foot .sf-ap{display:flex;justify-content:center;gap:22px;margin:0 0 14px}
+#sccc-foot .sf-ap a{width:76px;font-size:11.5px;line-height:1.2}
+#sccc-foot .sf-ap a:nth-child(4){display:none}
+#sccc-foot .sf-ap img{display:block;width:44px;height:44px;margin:0 auto 5px;border:0;border-radius:11px;box-shadow:none}
+#sccc-foot .sf-ig{display:inline-flex;align-items:center;gap:6px;font-weight:600;line-height:17px;vertical-align:top}
+#sccc-foot .sf-ig svg{display:block;flex:none;width:16px;height:16px}
+#sccc-foot small{display:block;margin:5px 0 0;color:inherit;font-size:11px;opacity:.6}
+</style>
+<div id="sccc-foot">
+<p>Appli gratuite, sans pub, codée par un coach.</p>
+<a class="sf-kf" href="https://ko-fi.com/swimcoachcoffeeclub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>Soutenir l’appli sur Ko-fi ›</a>
+<p class="sf-t">Nos autres applis</p>
+<nav class="sf-ap" aria-label="Nos autres applis">
+<a data-h="suivicompe.netlify.app" href="https://suivicompe.netlify.app/" target="_blank" rel="noopener"><img src="https://suivicompe.netlify.app/icon-192.png" alt="" loading="lazy">Suivi compét</a>
+<a data-h="suivi-nageur.vercel.app" href="https://suivi-nageur.vercel.app/" target="_blank" rel="noopener"><img src="https://suivi-nageur.vercel.app/icon-192.png" alt="" loading="lazy">Suivi nageur</a>
+<a data-h="breizhswimseries.vercel.app" href="https://breizhswimseries.vercel.app/" target="_blank" rel="noopener"><img src="https://breizhswimseries.vercel.app/icon-192.png" alt="" loading="lazy">Breizh Swim Series</a>
+<a data-h="menhirswimcup.vercel.app" href="https://menhirswimcup.vercel.app/" target="_blank" rel="noopener"><img src="https://menhirswimcup.vercel.app/icon-192.png" alt="" loading="lazy">Menhir Swim Cup</a>
+</nav>
+<a class="sf-ig" href="https://www.instagram.com/swimcoachcoffeeclub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@swimcoachcoffeeclub</a>
+<small>© 2026 Swim Coach Coffee Club – tous droits réservés</small>
+</div>
+<script>document.querySelectorAll('#sccc-foot .sf-ap a').forEach(function(a){if(a.dataset.h===location.hostname)a.remove()});</script>
+<!-- /SCCC-FOOT -->
+<small class="cpy" id="ver"></small>
 <div id="cz"><span id="czb">⚙︎</span><div id="czp" hidden><div>Codes compétition LiveFFN</div><div id="czi"></div>
 <div class="bt"><button id="czt">Tester ici</button><button id="czc">Copier</button><button id="czr">Réinit.</button></div><div id="czm"></div></div></div></footer>
 </main>
@@ -580,8 +609,9 @@ function initCtl(){
   $("czr").onclick=()=>{ls("codes",null);location.reload()};
 }
 /* ---------- version + nouveautés (ⓘ) : mettre à jour APPV et CL à chaque mise à jour ---------- */
-const APPV="1.1";
-const CL=[["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
+const APPV="1.2";
+const CL=[["1.2","Nouveau bas de page, commun aux applis Swim Coach Coffee Club : bouton Ko-fi jaune, autres applis, Instagram."],
+ ["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
  ["1.0","Classement en direct des 6 manches et classement général, boutons En direct / Saison, détail des performances par club."]];
 function showCL(){
   const o=document.createElement("div");
@@ -603,32 +633,6 @@ async function boot(){
   for(const m of order){await refreshManche(m,true)}
 }
 if(typeof window!=="undefined"&&!window.__TEST__)boot();
-</script><!-- SCCC-APPS : liens vers les autres applis Swim Coach Coffee Club (même bloc dans les 4 applis) -->
-<style>#sccc-apps{max-width:375px;margin:18px auto 14px;padding:0 12px;text-align:center;box-sizing:border-box}#sccc-apps p{margin:0 0 10px;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.7}#sccc-apps div{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}#sccc-apps a{width:70px;color:inherit;text-decoration:none;font-size:12px;line-height:1.2}#sccc-apps img{display:block;width:52px;height:52px;margin:0 auto 5px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.22)}</style>
-<nav id="sccc-apps" aria-label="Autres applis Swim Coach Coffee Club"><p>Nos autres applis ☕</p><div>
-<a data-h="suivicompe.netlify.app" href="https://suivicompe.netlify.app/" target="_blank" rel="noopener"><img src="https://suivicompe.netlify.app/icon-192.png" alt="" loading="lazy">Suivi compét</a>
-<a data-h="suivi-nageur.vercel.app" href="https://suivi-nageur.vercel.app/" target="_blank" rel="noopener"><img src="https://suivi-nageur.vercel.app/icon-192.png" alt="" loading="lazy">Suivi nageur</a>
-<a data-h="breizhswimseries.vercel.app" href="https://breizhswimseries.vercel.app/" target="_blank" rel="noopener"><img src="https://breizhswimseries.vercel.app/icon-192.png" alt="" loading="lazy">Breizh Swim Series</a>
-<a data-h="menhirswimcup.vercel.app" href="https://menhirswimcup.vercel.app/" target="_blank" rel="noopener"><img src="https://menhirswimcup.vercel.app/icon-192.png" alt="" loading="lazy">Menhir Swim Cup</a>
-</div></nav>
-<script>document.querySelectorAll('#sccc-apps a').forEach(function(a){if(a.dataset.h===location.hostname)a.remove()});</script>
-<!-- SCCC-FOOT : même pied de page que Suivi nageur (encart, bouton Soutenir jaune, autres applis dans l'encart) -->
-<style>
-footer .ln{display:none!important}
-footer .ft{display:block!important;width:100%}
-footer .pw{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;max-width:351px!important;margin:14px auto 0!important;box-sizing:border-box;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);border-radius:18px;padding:14px 12px 12px!important;text-align:center}
-footer .pw>span{font-size:10.5px!important;letter-spacing:2px!important;text-transform:uppercase;opacity:.75}
-footer .pw>b{font:italic 700 22px/1.1 "Barlow Condensed",Impact,"Arial Narrow",sans-serif!important;white-space:nowrap;letter-spacing:.6px}
-footer .pw .kofi{display:inline-flex!important;align-items:center!important;align-self:center!important;margin:10px auto 0!important;background:#ffd23f!important;color:#0b1b3d!important;font:700 15px/1 Inter,-apple-system,"Segoe UI",sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:5px 16px 5px 5px!important;gap:8px!important;border-radius:999px!important;text-decoration:none!important;box-shadow:0 2px 6px rgba(0,0,0,.12)!important;width:auto!important;white-space:nowrap}
-footer .pw .kofi img{width:30px!important;height:30px!important;border:0!important;border-radius:50%!important;background:#fff}
-footer .pw #sccc-apps{margin:14px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(127,127,127,.22);width:100%;max-width:none!important}
-footer .pw #sccc-apps p{font-size:10.5px!important;letter-spacing:2px!important}
-footer .pw #sccc-apps div{gap:6px!important;flex-wrap:nowrap!important}
-footer .pw #sccc-apps a{width:72px!important;font-size:11.5px!important}
-footer .pw #sccc-apps img{width:46px!important;height:46px!important;border-radius:12px!important}
-footer .cpy{display:block!important;text-align:center!important;margin:10px auto 0!important;font-size:11px!important;opacity:.7}
-footer .pw .insta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:inherit;opacity:.85;font:600 13px Barlow,sans-serif;text-decoration:none}
-#ver{margin-top:4px!important}#ver b{cursor:pointer;color:var(--au);font-weight:700;margin-left:4px}
-</style>
-<script>(function(){var f=document.querySelector("footer .pw");if(!f)return;var k=document.querySelector(".kofi");if(k&&!f.contains(k))f.appendChild(k);var ig=document.querySelector("footer .insta");if(ig)f.appendChild(ig);var n=document.getElementById("sccc-apps");if(n)f.appendChild(n);var c=document.querySelector("footer .cpy");if(c&&f.nextSibling!==c)f.parentNode.insertBefore(c,f.nextSibling);var v=document.getElementById("ver");if(v&&c)c.parentNode.insertBefore(v,c.nextSibling)})();</script>
+</script>
+<style>footer #ver{display:block;text-align:center;margin:6px auto 0;font-size:11px;opacity:.7}#ver b{cursor:pointer;color:var(--au);font-weight:700;margin-left:4px}</style>
 </body></html>
