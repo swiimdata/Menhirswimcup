@@ -66,14 +66,14 @@ body.shot h2,body.shot #legend,body.shot #tl,body.shot #st,body.shot small,body.
 </style></head><body><main>
 <h1>Menhir Swim Cup</h1><div id="tag">🏊 Résultats en direct · 2027</div><div class="wave"></div><div id="sub">…</div><div id="info" hidden></div>
 <div class="bar" id="mt"></div>
-<div class="bar" id="tabs"></div><div id="sorts"></div>
+<div id="sorts"></div>
 <div id="hdr"><div id="th"></div><div id="rows"></div></div>
 <div id="detw"><h2>Détail des performances</h2><div id="det"></div></div>
 <div id="st"></div>
 <div id="tlw"><h2>Épreuves prises en compte</h2><div id="legend"></div><div id="tl"></div><div id="diag"></div></div>
 <small>Pts = total de la manche : les 3 meilleures performances de chaque club par épreuve, dans chacune des 4 catégories (U13 filles, U13 gars, 14 ans et + filles, 14 ans et + gars) + les relais. Bar. = points de classement de la manche (12 · 10 · 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1). Σ = cumul sur la saison. Classement provisoire tant que les épreuves ne sont pas toutes nagées. Seuls les résultats publiés sur ffnatation.fr font foi.</small>
 <footer><span class="ln"></span><div class="ft"><div class="pw"><span>Propulsé par</span><b>Swim Coach Coffee Club <em>☕</em></b><a class="kofi" href="https://ko-fi.com/swimcoachcoffeeclub" target="_blank" rel="noopener"><img src="/kofi.png" alt="">Soutenir l’appli</a></div></div>
-<div class="ft"><small class="cpy">© 2026 Swim Coach Coffee Club – tous droits réservés</small></div>
+<a class="insta" href="https://www.instagram.com/swimcoachcoffeeclub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@swimcoachcoffeeclub</a><div class="ft"><small class="cpy">© 2026 Swim Coach Coffee Club – tous droits réservés</small></div><small class="cpy" id="ver"></small>
 <div id="cz"><span id="czb">⚙︎</span><div id="czp" hidden><div>Codes compétition LiveFFN</div><div id="czi"></div>
 <div class="bt"><button id="czt">Tester ici</button><button id="czc">Copier</button><button id="czr">Réinit.</button></div><div id="czm"></div></div></div></footer>
 </main>
@@ -200,10 +200,9 @@ const NM=6;
 /* Codes des compétitions LiveFFN, une par manche (à compléter au fil de la saison) */
 const CODES_DEF={"1":"94870","2":"95382","3":"95386","4":"95390","5":"95392","6":""};
 function codes(){const o=Object.assign({},CODES_DEF);try{const s=JSON.parse(ls("codes")||"{}");for(const k in s)o[k]=String(s[k]).trim()}catch(e){}return o}
-const TABS=[["T","Total"],["U13F","U13 F"],["U13M","U13 G"],["14F","14+ F"],["14M","14+ G"],["REL","Relais"]];
 const MOIS=["JANVIER","FEVRIER","MARS","AVRIL","MAI","JUIN","JUILLET","AOUT","SEPTEMBRE","OCTOBRE","NOVEMBRE","DECEMBRE"];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let CATSEL="T", SORT=ls("sort")||"manche", SEL=null, PICKED=false;
+let SORT=ls("sort")||"manche", SEL=null, PICKED=false;
 const ALL=UP.get("all")==="1";
 const OPEN={}, OPENC={};
 const M={};
@@ -408,8 +407,25 @@ function lineN(m,l){
   const useR=Object.keys(ev.rk||{}).some(k=>k!=="");
   return (useR&&l.round)?(ev.rk[l.round]||0):ev.n;
 }
+/* actualisation seulement pendant une réunion : de 15 min avant sa 1re épreuve jusqu'au dernier résultat rentré (max 3 h après
+   la dernière épreuve). Pause entre les réunions et pour les manches à venir. Renvoie true si actif, sinon false. */
+function manActive(m){
+  const PL=m.PL||[]; if(!PL.length||!m.loaded)return true;
+  const now=new Date(), gs=[];
+  PL.forEach(l=>{let g=gs.find(x=>x.name===l.grp);if(!g){g={name:l.grp,ls:[]};gs.push(g)}g.ls.push(l)});
+  for(const g of gs){
+    if(g.ls.every(l=>lineN(m,l)>0))continue;                 // réunion terminée : dernier temps rentré
+    const dm=nz(g.name).match(/(\d{1,2}) ([A-Z]+)/), mo=dm?MOIS.indexOf(dm[2]):-1, ts=g.ls.map(l=>l.time).filter(Boolean).sort();
+    if(mo<0||!ts.length)return true;                         // date ou horaire illisible : on actualise
+    const yr=mo>=8?m.YR-1:m.YR;                              // m.YR = année de l'édition (sept. à déc. = année précédente)
+    const at=t=>{const x=t.match(/(\d+)h(\d+)/);return new Date(yr,mo,+dm[1],+x[1],+x[2])};
+    if(now>=at(ts[0]).getTime()-15*60000&&now<=at(ts[ts.length-1]).getTime()+3*3600000)return true;
+  }
+  return false;
+}
 async function refreshManche(m,full){
-  if(!m.code||m.final||m.busy)return; m.busy=true; m.errs=[];
+  if(!m.code||m.final||m.busy)return;
+  if(!full&&!manActive(m))return; m.busy=true; m.errs=[];
   try{
     await loadIndex(m);
     const all=Object.values(m.EV);
@@ -455,7 +471,6 @@ function render(){
   $("mt").innerHTML=ns.map(n=>`<button class="${sel===n?"on":""}" ${M[n].code?"":"disabled"} data-n="${n}">M${n}</button>`).join("")+`<button class="g ${sel==="G"?"on":""}" data-n="G">Général</button>`;
   $("mt").querySelectorAll("button:not([disabled])").forEach(b=>b.onclick=()=>{PICKED=true;SEL=b.dataset.n==="G"?"G":+b.dataset.n;render()});
   $("sub").textContent=sel==="G"?"Classement général":"Manche "+sel;
-  $("tabs").style.display="none";
   const inf=sel!=="G"&&M[sel].info;
   if(inf&&(inf.name||inf.lieu||inf.date)){
     const l2=[inf.lieu?"📍 "+inf.lieu:"",inf.bassin].filter(Boolean).join(" · ");
@@ -482,11 +497,9 @@ function renderGeneral(){
   $("st").innerHTML=`${esc(load)}<br>Σ = total des points de classement des manches (M = points de classement de chaque manche).`;
 }
 function renderManche(n){
-  const m=M[n], res=m.res, catSel=CATSEL;
+  const m=M[n], res=m.res;
   $("sorts").style.display=""; $("detw").style.display=""; $("tlw").style.display="";
-  const isT=catSel==="T";
-  $("hdr").style.setProperty("--cols",isT?"34px minmax(0,1fr) minmax(44px,52px) minmax(30px,34px) minmax(34px,44px)":"26px minmax(0,1fr) 70px");
-  $("sorts").style.display=isT?"":"none";
+  $("hdr").style.setProperty("--cols","34px minmax(0,1fr) minmax(44px,52px) minmax(30px,34px) minmax(34px,44px)");
   $("sorts").innerHTML=`<button class="${SORT==="manche"?"on":""}" data-s="manche">En direct</button><button class="${SORT==="saison"?"on":""}" data-s="saison">Saison</button>`;
   $("sorts").querySelectorAll("button").forEach(b=>b.onclick=()=>{SORT=b.dataset.s;ls("sort",SORT);render()});
   const clubs=res?res.clubs:[];
@@ -494,9 +507,8 @@ function renderManche(n){
   clubs.forEach(c=>c.saison=cum[c.key]||0);
   const OM=ordMap();
   let L=clubs.slice();
-  if(!isT)L.sort((a,b)=>(b.sc[catSel]||0)-(a.sc[catSel]||0)||(OM[a.key]-OM[b.key]));
-  else if(SORT==="saison")L.sort((a,b)=>b.saison-a.saison||(OM[a.key]-OM[b.key]));
-  const sais=isT&&SORT==="saison";
+  if(SORT==="saison")L.sort((a,b)=>b.saison-a.saison||(OM[a.key]-OM[b.key]));
+  const sais=SORT==="saison";
   // places gagnées / perdues au classement saison par rapport à la manche précédente
   if(sais){
     const pm=M[n-1], okPrev=n>1&&pm&&pm.res;
@@ -511,20 +523,15 @@ function renderManche(n){
   }
   const dTxt=c=>{ if(c.dl===undefined)return n===1?"–":"…"; return c.dl>0?`<span class="up">+${c.dl}</span>`:c.dl<0?`<span class="dn">${c.dl}</span>`:`<span class="eq">=</span>`};
   const empty=`<div class="r"><span></span><span class="c">${m.code?"Chargement…":"Pas de code pour cette manche"}</span></div>`;
-  if(isT){
-    $("th").innerHTML=`<span>#</span><span>Club</span><span>${sais?"Places":"Pts"}</span><span>Bar.</span><span>Σ</span>`;
-    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${(!sais&&c.rx)||i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
-  }else{
-    $("th").innerHTML=`<span>#</span><span>Club</span><span>Pts</span>`;
-    $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span><b>${c.sc[catSel]||0}</b></div>`).join("")||empty;
-  }
+  $("th").innerHTML=`<span>#</span><span>Club</span><span>${sais?"Places":"Pts"}</span><span>Bar.</span><span>Σ</span>`;
+  $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${(!sais&&c.rx)||i+1}</span><span class="c">${esc(c.club)}</span>${sais?dTxt(c):`<span>${c.tot}</span>`}<b>${c.bar}</b><span>${c.saison}</span></div>`).join("")||empty;
   const nc="", unv="";   // relais non conformes / non vérifiés : calcul interne, volontairement non affiché
   const hors=res&&res.hors.length?` · <b class="warn">Hors classement : ${esc(res.hors.slice(0,4).join(", "))}${res.hors.length>4?"…":""}</b>`:"";
   $("st").innerHTML=(m.lastOk?"Mis à jour à "+m.lastOk:(m.final?"Manche terminée":"…"))+" · "+(res?res.nbRes:0)+" résultats lus"+(m.loaded?` · édition ${m.YR}`:"")+nc+unv+hors+(m.errs.length&&!(res&&res.nbRes>0)?` · <b class="warn">${/403|429/.test(m.errs.join())?"LiveFFN limite momentanément les accès · nouvel essai automatique":esc(m.errs.slice(0,2).join(" | "))}</b>`:"");
   // détail des performances (toujours le détail complet du club)
   $("det").innerHTML=L.map((c,i)=>{
     const op=OPENC[c.key]===true;
-    let h=`<div class="dc"><div class="dh" data-k="${esc(c.key)}"><span>${op?"▾":"▸"} ${i+1}. ${esc(c.club)}</span><span>${isT?c.tot:(c.sc[catSel]||0)} pts</span></div>`;
+    let h=`<div class="dc"><div class="dh" data-k="${esc(c.key)}"><span>${op?"▾":"▸"} ${i+1}. ${esc(c.club)}</span><span>${c.tot} pts</span></div>`;
     if(op)CATS.forEach(([ck,cn])=>{
       const ps=c.det.filter(x=>x.cat===ck); if(ck==="REL"&&!ps.length)return;
       h+=`<div class="dk"><span>${cn}</span><span>${c.sc[ck]||0}</span></div>`;
@@ -572,7 +579,20 @@ function initCtl(){
   $("czc").onclick=()=>{const t=JSON.stringify(read());try{navigator.clipboard.writeText(t).then(()=>alert("Config copiée :\n"+t),()=>prompt("Copie cette ligne",t))}catch(x){prompt("Copie cette ligne",t)}};
   $("czr").onclick=()=>{ls("codes",null);location.reload()};
 }
+/* ---------- version + nouveautés (ⓘ) : mettre à jour APPV et CL à chaque mise à jour ---------- */
+const APPV="1.1";
+const CL=[["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
+ ["1.0","Classement en direct des 6 manches et classement général, boutons En direct / Saison, détail des performances par club."]];
+function showCL(){
+  const o=document.createElement("div");
+  o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px";
+  o.innerHTML=`<div style="background:#05353f;color:#f2fcff;border:1px solid rgba(34,211,197,.55);border-radius:14px;max-width:340px;width:100%;padding:14px 16px;font-size:14px;line-height:1.35;position:relative"><b style="font:italic 800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#7ff0e6">Nouveautés</b><button style="position:absolute;top:8px;right:10px;background:none;border:0;color:#a6d9e0;font-size:22px;cursor:pointer">×</button>`+CL.map(([v,t])=>`<div style="margin-top:10px"><b style="color:#ffc933">Version ${v}</b><br>${esc(t)}</div>`).join("")+`</div>`;
+  o.onclick=e=>{if(e.target===o||e.target.tagName==="BUTTON")o.remove()};
+  document.body.appendChild(o);
+}
+function initVer(){const v=$("ver");if(!v)return;v.innerHTML=`Version ${APPV}<b title="Nouveautés">ⓘ</b>`;v.querySelector("b").onclick=showCL}
 async function boot(){
+  initVer();
   if(UP.get("shot"))document.body.classList.add("shot");
   applyCodes(); initCtl();
   const w=+UP.get("m")||0; if(w>=1&&w<=NM&&M[w].code){SEL=w;PICKED=true}
@@ -583,4 +603,32 @@ async function boot(){
   for(const m of order){await refreshManche(m,true)}
 }
 if(typeof window!=="undefined"&&!window.__TEST__)boot();
-</script></body></html>
+</script><!-- SCCC-APPS : liens vers les autres applis Swim Coach Coffee Club (même bloc dans les 4 applis) -->
+<style>#sccc-apps{max-width:375px;margin:18px auto 14px;padding:0 12px;text-align:center;box-sizing:border-box}#sccc-apps p{margin:0 0 10px;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.7}#sccc-apps div{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}#sccc-apps a{width:70px;color:inherit;text-decoration:none;font-size:12px;line-height:1.2}#sccc-apps img{display:block;width:52px;height:52px;margin:0 auto 5px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.22)}</style>
+<nav id="sccc-apps" aria-label="Autres applis Swim Coach Coffee Club"><p>Nos autres applis ☕</p><div>
+<a data-h="suivicompe.netlify.app" href="https://suivicompe.netlify.app/" target="_blank" rel="noopener"><img src="https://suivicompe.netlify.app/icon-192.png" alt="" loading="lazy">Suivi compét</a>
+<a data-h="suivi-nageur.vercel.app" href="https://suivi-nageur.vercel.app/" target="_blank" rel="noopener"><img src="https://suivi-nageur.vercel.app/icon-192.png" alt="" loading="lazy">Suivi nageur</a>
+<a data-h="breizhswimseries.vercel.app" href="https://breizhswimseries.vercel.app/" target="_blank" rel="noopener"><img src="https://breizhswimseries.vercel.app/icon-192.png" alt="" loading="lazy">Breizh Swim Series</a>
+<a data-h="menhirswimcup.vercel.app" href="https://menhirswimcup.vercel.app/" target="_blank" rel="noopener"><img src="https://menhirswimcup.vercel.app/icon-192.png" alt="" loading="lazy">Menhir Swim Cup</a>
+</div></nav>
+<script>document.querySelectorAll('#sccc-apps a').forEach(function(a){if(a.dataset.h===location.hostname)a.remove()});</script>
+<!-- SCCC-FOOT : même pied de page que Suivi nageur (encart, bouton Soutenir jaune, autres applis dans l'encart) -->
+<style>
+footer .ln{display:none!important}
+footer .ft{display:block!important;width:100%}
+footer .pw{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;max-width:351px!important;margin:14px auto 0!important;box-sizing:border-box;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);border-radius:18px;padding:14px 12px 12px!important;text-align:center}
+footer .pw>span{font-size:10.5px!important;letter-spacing:2px!important;text-transform:uppercase;opacity:.75}
+footer .pw>b{font:italic 700 22px/1.1 "Barlow Condensed",Impact,"Arial Narrow",sans-serif!important;white-space:nowrap;letter-spacing:.6px}
+footer .pw .kofi{display:inline-flex!important;align-items:center!important;align-self:center!important;margin:10px auto 0!important;background:#ffd23f!important;color:#0b1b3d!important;font:700 15px/1 Inter,-apple-system,"Segoe UI",sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:5px 16px 5px 5px!important;gap:8px!important;border-radius:999px!important;text-decoration:none!important;box-shadow:0 2px 6px rgba(0,0,0,.12)!important;width:auto!important;white-space:nowrap}
+footer .pw .kofi img{width:30px!important;height:30px!important;border:0!important;border-radius:50%!important;background:#fff}
+footer .pw #sccc-apps{margin:14px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(127,127,127,.22);width:100%;max-width:none!important}
+footer .pw #sccc-apps p{font-size:10.5px!important;letter-spacing:2px!important}
+footer .pw #sccc-apps div{gap:6px!important;flex-wrap:nowrap!important}
+footer .pw #sccc-apps a{width:72px!important;font-size:11.5px!important}
+footer .pw #sccc-apps img{width:46px!important;height:46px!important;border-radius:12px!important}
+footer .cpy{display:block!important;text-align:center!important;margin:10px auto 0!important;font-size:11px!important;opacity:.7}
+footer .pw .insta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:inherit;opacity:.85;font:600 13px Barlow,sans-serif;text-decoration:none}
+#ver{margin-top:4px!important}#ver b{cursor:pointer;color:var(--au);font-weight:700;margin-left:4px}
+</style>
+<script>(function(){var f=document.querySelector("footer .pw");if(!f)return;var k=document.querySelector(".kofi");if(k&&!f.contains(k))f.appendChild(k);var ig=document.querySelector("footer .insta");if(ig)f.appendChild(ig);var n=document.getElementById("sccc-apps");if(n)f.appendChild(n);var c=document.querySelector("footer .cpy");if(c&&f.nextSibling!==c)f.parentNode.insertBefore(c,f.nextSibling);var v=document.getElementById("ver");if(v&&c)c.parentNode.insertBefore(v,c.nextSibling)})();</script>
+</body></html>
