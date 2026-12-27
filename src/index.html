@@ -3,6 +3,7 @@
 <style>
 :root{--bg:#03212b;--p1:rgba(255,255,255,.08);--p2:rgba(255,255,255,.04);--ln:rgba(255,255,255,.2);--tq:#22d3c5;--tq2:#7ff0e6;--au:#ffc933;--au2:#ffe27a;--vt:#2ee59d;--tx:#f2fcff;--mu:#a6d9e0;--mu2:#6fb0bb;--rd:#ff8a97;--red:#e63946}
 *{box-sizing:border-box;margin:0;padding:0}
+.ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;flex:none}
 body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 30% at 20% 4%,rgba(34,211,197,.20),transparent 70%),radial-gradient(ellipse 60% 25% at 90% 38%,rgba(34,211,197,.12),transparent 70%),radial-gradient(ellipse 70% 30% at 10% 80%,rgba(127,240,230,.10),transparent 70%),linear-gradient(180deg,#03212b 0,#05353f 40%,#07505c 100%);background-attachment:fixed;color:var(--tx);font:500 15px/1.25 Barlow,system-ui,sans-serif;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
 main{width:100%;max-width:460px;padding:12px max(8px,env(safe-area-inset-right)) 24px max(8px,env(safe-area-inset-left))}
 h1{font:italic 800 clamp(30px,10.2vw,46px)/.95 "Barlow Condensed",Impact,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff 0,var(--tq2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
@@ -67,7 +68,7 @@ button,.sf-kf,.dh,.gh2{transition:scale .15s ease-out}button:active,.sf-kf:activ
 <script>/*SENTRY (alerte bugs) : rien n'est chargé tant que tout va bien ; au 1er souci, sentry.min.js (hébergé ici) est chargé puis l'erreur est envoyée, SANS nom de nageur*/
 (function(){var Q=[],st=0,DSN="https://8cd92deb865b56d4a0e1cbe360a9ceed@o4512659524550656.ingest.de.sentry.io/4512659565707345";
 var NM=/\b[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'\-]+(?: [A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'\-]+)* [A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'\-]+/g,clean=function(x){return typeof x=="string"?x.replace(NM,"[nom]"):x};
-function go(){if(st)return;st=1;var s=document.createElement("script");s.src="/sentry.min.js";s.onload=function(){try{Sentry.init({dsn:DSN,sendDefaultPii:false,dataCollection:{userInfo:false},release:"menhir@1.4",maxBreadcrumbs:20,
+function go(){if(st)return;st=1;var s=document.createElement("script");s.src="/sentry.min.js";s.onload=function(){try{Sentry.init({dsn:DSN,sendDefaultPii:false,dataCollection:{userInfo:false},release:"menhir@1.5",maxBreadcrumbs:20,
 beforeBreadcrumb:function(b){return b.category=="ui.click"||b.category=="ui.input"||b.category=="console"?null:b},
 beforeSend:function(e){try{if(e.message)e.message=clean(e.message);(e.exception&&e.exception.values||[]).forEach(function(v){v.value=clean(v.value)});if(e.extra)for(var k in e.extra)e.extra[k]=clean(e.extra[k]);delete e.user}catch(x){}return e}});
 ok=1;Q.forEach(function(f){try{f()}catch(x){}});Q=[]}catch(x){}};document.head.appendChild(s)}
@@ -79,7 +80,7 @@ if(/[?&]bugtest=1/.test(location.search))setTimeout(function(){repMsg("Test aler
 addEventListener("unhandledrejection",function(e){var r=e&&e.reason;repErr(r instanceof Error?r:new Error(String(r)))});})();</script>
 <script>window.goatcounter={path:function(){return "/menhir"}};</script><script data-goatcounter="https://swimcoachcoffeeclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head><body><main>
-<h1>Menhir Swim Cup</h1><div id="tag">🏊 Résultats en direct · 2027</div><div class="wave"></div><div id="sub">…</div><div id="info" hidden></div>
+<h1>Menhir Swim Cup</h1><div id="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="6.5" r="2.6" fill="#ffc933"/><path d="M3 12.5l5.5-3.2 3.6 2.6 4-2.4" fill="none" stroke="#ffc933" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17q2.5-2 5 0t5 0 5 0 5 0" fill="none" stroke="#7ff0e6" stroke-width="2" stroke-linecap="round"/><path d="M2 21q2.5-2 5 0t5 0 5 0 5 0" fill="none" stroke="#22d3c5" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg> Résultats en direct · 2027</div><div class="wave"></div><div id="sub">…</div><div id="info" hidden></div>
 <div class="bar" id="mt"></div>
 <div id="sorts"></div>
 <div id="hdr"><div id="th"></div><div id="rows"></div></div>
@@ -249,6 +250,7 @@ const NM=6;
 const CODES_DEF={"1":"94870","2":"95382","3":"95386","4":"95390","5":"95392","6":""};
 function codes(){const o=Object.assign({},CODES_DEF);try{const s=JSON.parse(ls("codes")||"{}");for(const k in s)o[k]=String(s[k]).trim()}catch(e){}return o}
 const MOIS=["JANVIER","FEVRIER","MARS","AVRIL","MAI","JUIN","JUILLET","AOUT","SEPTEMBRE","OCTOBRE","NOVEMBRE","DECEMBRE"];
+const IC={pin:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7.2-7-12.2a7 7 0 0 1 14 0C19 14.8 12 22 12 22z" fill="#22d3c5"/><circle cx="12" cy="9.8" r="2.8" fill="#ffc933"/></svg>',cal:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#22d3c5"/><path d="M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3z" fill="#ffc933"/><path d="M8 3v4M16 3v4" stroke="#f2fcff" stroke-width="2.2" stroke-linecap="round"/><rect x="7" y="13" width="3" height="3" rx=".8" fill="#03212b"/><rect x="14" y="13" width="3" height="3" rx=".8" fill="#03212b" opacity=".45"/></svg>',warn:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L22 20.5H2z" fill="#ffc933" stroke="#ffc933" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#03212b" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#03212b"/></svg>',wait:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12" stroke="#ffc933" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 3.5v2.2c0 2.4 4.5 4.6 4.5 6.3 0 1.7-4.5 3.9-4.5 6.3v2.2h9v-2.2c0-2.4-4.5-4.6-4.5-6.3 0-1.7 4.5-3.9 4.5-6.3V3.5" fill="none" stroke="#ffc933" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 18.5c.4-1.5 2.5-2.4 2.5-3.2.0.8 2.1 1.7 2.5 3.2z" fill="#7ff0e6"/></svg>',ok:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2ee59d"/><path d="M7 12.4l3.3 3.3L17.2 8.8" fill="none" stroke="#03212b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};   /* icônes dessinées aux couleurs du site (à la place des emojis) */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let SORT=ls("sort")||"manche", SEL=null, PICKED=false;
 const ALL=UP.get("all")==="1";
@@ -527,8 +529,8 @@ function render(){
   $("sub").textContent=sel==="G"?"Classement général":"Manche "+sel;
   const inf=sel!=="G"&&M[sel].info;
   if(inf&&(inf.name||inf.lieu||inf.date)){
-    const l2=[inf.lieu?"📍 "+inf.lieu:"",inf.bassin].filter(Boolean).join(" · ");
-    $("info").innerHTML=(inf.name?`<b>${esc(inf.name)}</b>`:"")+(l2?`<span>${esc(l2)}</span>`:"")+(inf.date?`<span>📅 ${esc(inf.date)}</span>`:"");
+    const l2=[inf.lieu||"",inf.bassin].filter(Boolean).join(" · "), pi=inf.lieu?IC.pin+" ":"";
+    $("info").innerHTML=(inf.name?`<b>${esc(inf.name)}</b>`:"")+(l2?`<span>${pi}${esc(l2)}</span>`:"")+(inf.date?`<span>${IC.cal} ${esc(inf.date)}</span>`:"");
     $("info").hidden=false;
   }else $("info").hidden=true;
   if(sel==="G")renderGeneral(); else renderManche(sel);
@@ -548,8 +550,8 @@ function renderGeneral(){
   $("hdr").style.setProperty("--cols",cols);
   $("th").innerHTML=`<span>#</span><span>Club</span>`+ns.map(n=>`<span>M${n}</span>`).join("")+`<span>Σ</span>`;
   $("rows").innerHTML=L.map((c,i)=>`<div class="r"><span class="n">${i+1}</span><span class="c">${esc(c.club)}</span>${ns.map(n=>`<span class="mb">${c.b[n]==null?"…":c.b[n]}</span>`).join("")}<b>${c.sig}</b></div>`).join("")||`<div class="r"><span></span><span class="c">Chargement…</span></div>`;
-  const load=ns.map(n=>`M${n} ${M[n].res?(M[n].final?"✔":"⟳"):"…"}`).join(" · ");
-  $("st").innerHTML=`${esc(load)}<br>Σ = total des points de classement des manches (M = points de classement de chaque manche).`;
+  const load=ns.map(n=>`M${n} ${M[n].res?(M[n].final?IC.ok:"⟳"):"…"}`).join(" · ");
+  $("st").innerHTML=`${load}<br>Σ = total des points de classement des manches (M = points de classement de chaque manche).`;
 }
 function renderManche(n){
   const m=M[n], res=m.res;
@@ -605,13 +607,13 @@ function renderManche(n){
   groups.forEach(g=>{
     const dn=g.ev.filter(i=>done[i]>0).length, full=dn===g.ev.length, key=n+"|"+g.name;
     const open=(key in OPEN)?OPEN[key]:!full;
-    h+=`<div class="gp"><div class="gh2 ${full?"fin":""}" data-g="${esc(key)}"><span>${open?"▾":"▸"} ${esc(g.name)}</span><span>${full?"✔ terminée":dn+" / "+g.ev.length}</span></div>`;
+    h+=`<div class="gp"><div class="gh2 ${full?"fin":""}" data-g="${esc(key)}"><span>${open?"▾":"▸"} ${esc(g.name)}</span><span>${full?IC.ok+" terminée":dn+" / "+g.ev.length}</span></div>`;
     if(open)g.ev.forEach(i=>{
       const l=PL[i], e=m.EV[l.ek]||{}; let c,t;
-      if(done[i]>0){c="ok";t=`✔ Prise en compte · ${done[i]} ${e.rel?"équipe":"nageur"}${done[i]>1?"s":""}`}
-      else if(e.cand>0&&e.n===0){c="bad";t=`⚠ Résultats présents mais non lus (${e.cand} lignes)`}
+      if(done[i]>0){c="ok";t=`${IC.ok} Prise en compte · ${done[i]} ${e.rel?"équipe":"nageur"}${done[i]>1?"s":""}`}
+      else if(e.cand>0&&e.n===0){c="bad";t=`${IC.warn} Résultats présents mais non lus (${e.cand} lignes)`}
       else if(m.final){c="fu";t="Aucun résultat publié"}
-      else if(i===nxtI){c="nx";t="⏳ Prochaine épreuve"}
+      else if(i===nxtI){c="nx";t=IC.wait+" Prochaine épreuve"}
       else{c="fu";t="À venir"}
       h+=`<div class="tv ${c}"><span class="m">${esc(l.time||"")}</span><span class="l">${esc(l.label)}${l.round?" · "+esc(l.round):""}<small2>${t}</small2></span></div>`;
     });
@@ -636,8 +638,8 @@ function initCtl(){
   $("czr").onclick=()=>{ls("codes",null);location.reload()};
 }
 /* ---------- version + nouveautés (ⓘ) : mettre à jour APPV et CL à chaque mise à jour ---------- */
-const APPV="1.4";
-const CL=[["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
+const APPV="1.5";
+const CL=[["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
  ["1.2","Nouveau bas de page, commun aux applis Swim Coach Coffee Club : bouton Ko-fi jaune, autres applis, Instagram."],
  ["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
  ["1.0","Classement en direct des 6 manches et classement général, boutons En direct / Saison, détail des performances par club."]];
