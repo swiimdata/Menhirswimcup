@@ -260,8 +260,26 @@ const M={};
 for(let n=1;n<=NM;n++)M[n]={n,code:"",EV:{},YR:new Date().getFullYear(),res:null,PL:[],info:null,EVX:{},SXMAP:{},final:false,cyc:0,errs:[],lastOk:"",stOk:false,prevCount:-1,loaded:false,busy:false};
 
 /* ---------- réseau ---------- */
+/* Lecture groupée : toutes les pages LiveFFN demandées au même moment partent en UNE requête (/api/lot).
+   Si le regroupement ne répond pas, chaque page est relue directement par /ffn (5 à la fois), comme avant. */
+let LOT=[], LT=0, LKO=0, DN=0; const DQ=[], PF=new Map();
+function tok(u){const m=u.match(/^\/ffn\/cgi-bin\/resultats\.php\?competition=(\d{4,7})&langue=fra(?:&go=(?:epreuve&epreuve=(\d+)|detail&action=(structure)(?:&structure=(\d+))?))?$/);return m?m[1]+(m[2]?"e"+m[2]:m[3]?"s"+(m[4]||""):""):""}
+function G(u){
+  const p=PF.get(u); if(p){PF.delete(u);return p}
+  const k=tok(u); if(!k||Date.now()<LKO)return GD(u);
+  return new Promise((ok,ko)=>{LOT.push({u,k,ok,ko}); if(!LT)LT=setTimeout(()=>{const L=LOT;LOT=[];LT=0;for(let i=0;i<L.length;i+=100)lotGo(L.slice(i,i+100))},20)});
+}
+async function lotGo(L){
+  let o={};
+  try{const r=await fetch("/api/lot?p="+[...new Set(L.map(x=>x.k))].sort().join("."),{cache:"no-store"}); if(!r.ok)throw 0; o=await r.json()}catch(e){LKO=Date.now()+5*60000}
+  L.forEach(x=>{typeof o[x.k]=="string"?x.ok(o[x.k]):GD(x.u).then(x.ok,x.ko)});
+}
+function GD(u){return new Promise((ok,ko)=>{DQ.push([u,ok,ko]);dGo()})}
+function dGo(){while(DN<5&&DQ.length){const [u,ok,ko]=DQ.shift();DN++;G1(u).then(ok,ko).then(()=>{DN--;dGo()})}}
+// demande d'avance, dans la même requête que le programme
+function pre(us){us.forEach(u=>{if(!PF.has(u)){const p=G(u);p.catch(()=>{});PF.set(u,p)}})}
 let BLOCK=0;   // LiveFFN refuse (403/429) : on arrête de l'interroger pendant quelques minutes
-async function G(u){
+async function G1(u){
   if(Date.now()<BLOCK)throw new Error("HTTP 403");
   let r=await fetch(u,{cache:"no-store"});
   if(!r.ok&&(r.status===429||r.status>=500)){await new Promise(z=>setTimeout(z,700)); r=await fetch(u,{cache:"no-store"})}
@@ -271,6 +289,7 @@ async function G(u){
   try{return new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){return new TextDecoder("windows-1252").decode(b)}
 }
 const urlR=(m,q)=>"/ffn/cgi-bin/resultats.php?competition="+m.code+"&langue=fra"+(q||"");
+const urlE=(m,id)=>urlR(m,"&go=epreuve&epreuve="+id);
 const doc=h=>new DOMParser().parseFromString(h,"text/html");
 const sexeDe=s=>/Dames/i.test(s)?"F":/Messieurs/i.test(s)?"M":/Mixte|Open/i.test(s)?"X":"";
 const isRel=s=>/(^|\D)\d+\s*x\s*\d+/i.test(s);
@@ -405,7 +424,7 @@ function parseEvent(h,ev,yr){
   return rows;
 }
 async function loadEvent(m,ev){
-  const h=await G(urlR(m,"&go=epreuve&epreuve="+ev.id));
+  const h=await G(urlE(m,ev.id));
   ev.rows=parseEvent(h,ev,m.YR); ev.t=Date.now(); ev.n=ev.rows.length;
 }
 /* Page "structure" LiveFFN : liste des clubs -> page club -> nageurs (classe resStructureIndividu1 = gars/bleu, 2 = filles/rouge) */
@@ -420,7 +439,7 @@ async function loadStructure(m){
         const t=td.textContent.replace(/\s+/g," ").trim(), y=t.match(/^(.+?)\s*\(?((?:19|20)\d\d)\)?(?!\d)/); if(!y)return;
         mp[swKey(y[1].trim(),+y[2])]=td.className.indexOf("Individu2")>=0?"F":"M"; n++});
     }catch(e){m.stErr=e.message}}};
-  await Promise.all(Array.from({length:2},w));
+  await Promise.all(Array.from({length:ids.length},w));
   if(n>0){m.stOk=true;m.stN=n}
 }
 async function pool(m,list,k){
@@ -440,7 +459,7 @@ const lastCode=()=>{let l=0;for(let n=1;n<=NM;n++)if(M[n].code)l=n;return l};
 function saveCache(m){
   try{
     const evs=Object.values(m.EV).map(e=>({id:e.id,label:e.label,ep:e.ep,rel:!!e.rel,sx:e.sx,n:e.n,cand:e.cand||0,rows:e.rows.map(r=>[r.nom,r.an,r.club,r.pts,r.t,r.rd,r.sw?r.sw.map(x=>[x.n,x.an]):null])}));
-    ls("cache_"+m.code,JSON.stringify({v:3,info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
+    ls("cache_"+m.code,JSON.stringify({v:3,ts:Date.now(),info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
   }catch(e){}
 }
 function restoreCache(m){
@@ -450,7 +469,7 @@ function restoreCache(m){
     c.evs.forEach(e=>{const rk={};e.rows.forEach(r=>{rk[r[5]||""]=(rk[r[5]||""]||0)+1});
       m.EV[e.id||("n:"+nz(e.label))]={id:e.id,label:e.label,ep:e.ep,rel:e.rel,sx:e.sx,n:e.n,cand:e.cand,bad:[],t:0,rk,
       rows:e.rows.map(r=>({ep:e.ep,rel:e.rel,nom:r[0],an:r[1],sx:e.sx,club:r[2],yr:c.yr,pts:r[3],t:r[4],rd:r[5],sw:r[6]?r[6].map(x=>({n:x[0],an:x[1]})):null}))}});
-    computeM(m); m.loaded=true; m.final=!Object.values(m.EV).some(e=>e.rows.some(r=>r.rel&&r.chk&&r.chk.v==="?")); return true;
+    computeM(m); m.loaded=true; m.final=Date.now()-(c.ts||0)<864e5||!Object.values(m.EV).some(e=>e.rows.some(r=>r.rel&&r.chk&&r.chk.v==="?")); return true;
   }catch(e){return false}
 }
 function lineN(m,l){
@@ -476,20 +495,26 @@ function manActive(m){
 }
 async function refreshManche(m,full){
   if(!m.code||m.final||m.busy)return;
-  if(!full&&!manActive(m))return; m.busy=true; m.errs=[];
-  try{
-    await loadIndex(m);
+  if(!full&&!manActive(m))return; m.busy=true; m.errs=[]; m.ts=Date.now();
+  const doFull=full||m.cyc%10===0;
+  // épreuves à lire : toutes, ou seulement celles qui attendent un résultat et les 4 dernières arrivées
+  const aLire=()=>{
     const all=Object.values(m.EV);
     const order={}; (m.PL||[]).forEach(l=>{if(!(l.ek in order))order[l.ek]=l.order});
     all.sort((a,b)=>(order[a.id||("n:"+nz(a.label))]||0)-(order[b.id||("n:"+nz(b.label))]||0));
     const pend=new Set((m.PL||[]).filter(l=>!lineN(m,l)).map(l=>l.ek));
-    const doFull=full||m.cyc%10===0;
     const last=all.filter(e=>e.n>0).slice(-4);
-    const todo=(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id);
+    return {all,todo:(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id)};
+  };
+  let us=[];
+  try{
+    if(m.loaded){us=aLire().todo.map(e=>urlE(m,e.id)); pre(us)}
+    await loadIndex(m);
+    const {all,todo}=aLire();
     const needSx=Object.values(RULES[m.n]||{}).some(r=>r.par);
     if(needSx&&(doFull||!m.stOk)){try{await loadStructure(m)}catch(e){m.stErr=e.message}}
     const ex=needSx&&!m.stOk&&Date.now()>=BLOCK?Object.values(m.EVX).filter(e=>doFull||!e.t):[];   // secours : si la page structure est illisible, le sexe vient des courses individuelles Dames/Messieurs
-    await pool(m,todo.concat(ex),5);
+    await pool(m,todo.concat(ex),99);
     m.cyc++; m.loaded=true; m.lastOk=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     computeM(m);
     const evDone=all.filter(e=>e.n>0).length, linesDone=(m.PL||[]).filter(l=>lineN(m,l)>0).length;
@@ -500,6 +525,7 @@ async function refreshManche(m,full){
       m.prevCount=cnt;
     }else m.prevCount=-1;
   }catch(e){m.errs.push(e.message)}
+  us.forEach(u=>PF.delete(u));
   m.busy=false; render();
 }
 function applyCodes(){
@@ -639,8 +665,8 @@ function initCtl(){
   $("czr").onclick=()=>{ls("codes",null);location.reload()};
 }
 /* ---------- version + nouveautés (ⓘ) : mettre à jour APPV et CL à chaque mise à jour ---------- */
-const APPV="1.5";
-const CL=[["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
+const APPV="1.6";
+const CL=[["1.6","Site plus léger : les résultats sont lus en une seule fois et les images restent en mémoire du téléphone."],["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
  ["1.2","Nouveau bas de page, commun aux applis Swim Coach Coffee Club : bouton Ko-fi jaune, autres applis, Instagram."],
  ["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
  ["1.0","Classement en direct des 6 manches et classement général, boutons En direct / Saison, détail des performances par club."]];
@@ -669,8 +695,8 @@ async function boot(){
   render();
   const order=[]; for(let n=NM;n>=1;n--)if(M[n].code&&!M[n].final)order.push(M[n]);
   let tick=0; setInterval(()=>{if(document.hidden)return; tick++; for(let n=1;n<=NM;n++)if(n===SEL||tick%4===0)refreshManche(M[n])},45000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()>=BLOCK)for(let n=1;n<=NM;n++)if(n===SEL)refreshManche(M[n])});
-  for(const m of order){await refreshManche(m,true)}
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()>=BLOCK)for(let n=1;n<=NM;n++)if(n===SEL&&Date.now()-(M[n].ts||0)>40000)refreshManche(M[n])});
+  await Promise.all(order.map(m=>refreshManche(m,true)));
 }
 if(typeof window!=="undefined"&&!window.__TEST__)boot();
 </script>

@@ -1,6 +1,23 @@
 {
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/ffn/:path*", "destination": "https://www.liveffn.com/:path*" }
+    {
+      "source": "/ffn/:path*",
+      "destination": "https://www.liveffn.com/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(png|ico|jpg|jpeg|webp|svg|woff2|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    "cdg1"
   ]
 }
