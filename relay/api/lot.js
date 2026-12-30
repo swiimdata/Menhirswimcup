@@ -22,8 +22,8 @@ module.exports = async (req, res) => {
   const o = {}; let i = 0;
   await Promise.all(Array.from({ length: 8 }, async () => { while (i < L.length) { const k = L[i++]; o[k] = await lire(adresse(k)); } }));
   res.setHeader("Cache-Control", "no-store");
-  // la même réponse sert à tous les visiteurs pendant 20 s ; jamais gardée si une page manque
-  if (L.every(k => o[k])) res.setHeader("Vercel-CDN-Cache-Control", "max-age=20");
+  // la même réponse sert à tous les visiteurs pendant 20 s (8 s pour le rythme rapide, &r=1) ; jamais gardée si une page manque
+  if (L.every(k => o[k])) res.setHeader("Vercel-CDN-Cache-Control", req.query.r ? "max-age=8" : "max-age=20");
   res.setHeader("Content-Encoding", "gzip"); res.setHeader("Vary", "Accept-Encoding");
   res.end(zlib.gzipSync(JSON.stringify(o)));
 };

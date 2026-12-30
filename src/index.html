@@ -125,7 +125,7 @@ addEventListener("unhandledrejection",function(e){var r=e&&e.reason;repErr(r ins
 <!-- /SCCC-FOOT -->
 <small class="cpy" id="ver"></small>
 <div id="cz"><span id="czb">⚙︎</span><div id="czp" hidden><div>Codes compétition LiveFFN</div><div id="czi"></div>
-<div class="bt"><button id="czt">Tester ici</button><button id="czc">Copier</button><button id="czr">Réinit.</button></div><div id="czm"></div></div></div></footer>
+<label>Code club <input id="czk" inputmode="numeric" autocomplete="off"></label><div id="czkt"></div><div class="bt"><button id="czt">Tester ici</button><button id="czc">Copier</button><button id="czr">Réinit.</button></div><div id="czm"></div></div></div></footer>
 </main>
 <script>
 const CFG={"CLUBS":["AURAY NATATION","BAUD NATATION","CAUDAN NATATION","EN PONTIVY","LORIENT NATATION","NC QUESTEMBERT","NIVILLAC NATATION","PLOEMEUR NATATION","UN PLOËRMEL","VANNES AGGLO NATATION"]};
@@ -246,6 +246,9 @@ function computeManche(rows,cfg){
 const $=id=>document.getElementById(id);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem("msc_"+k);if(v===null)localStorage.removeItem("msc_"+k);else localStorage.setItem("msc_"+k,v)}catch(e){}};
 const UP=new URLSearchParams(location.search);
+/* Rythme en compétition : 10 s avec le code club 2323 (saisi dans ⚙︎ ou ?s=2323), 60 s sinon */
+if(UP.get("s"))ls("club",UP.get("s").trim());
+const vite=()=>ls("club")==="2323", RY=()=>vite()?10000:60000;
 const NM=6;
 /* Codes des compétitions LiveFFN, une par manche (à compléter au fil de la saison) */
 const CODES_DEF={"1":"94870","2":"95382","3":"95386","4":"95390","5":"95392","6":""};
@@ -271,7 +274,7 @@ function G(u){
 }
 async function lotGo(L){
   let o={};
-  try{const r=await fetch("/api/lot?p="+[...new Set(L.map(x=>x.k))].sort().join("."),{cache:"no-store"}); if(!r.ok)throw 0; o=await r.json()}catch(e){LKO=Date.now()+5*60000}
+  try{const r=await fetch("/api/lot?p="+[...new Set(L.map(x=>x.k))].sort().join(".")+(vite()?"&r=1":""),{cache:"no-store"}); if(!r.ok)throw 0; o=await r.json()}catch(e){LKO=Date.now()+5*60000}
   L.forEach(x=>{typeof o[x.k]=="string"?x.ok(o[x.k]):GD(x.u).then(x.ok,x.ko)});
 }
 function GD(u){return new Promise((ok,ko)=>{DQ.push([u,ok,ko]);dGo()})}
@@ -504,16 +507,20 @@ function mEnded(m){
   }
   return fin>0&&Date.now()>fin+(PL.every(l=>lineN(m,l)>0)?3:15)*3600000;
 }
+function bientot(m,l){
+  const dm=nz(l.grp).match(/(\d{1,2}) ([A-Z]+)/), mo=dm?MOIS.indexOf(dm[2]):-1, x=(l.time||"").match(/(\d+)h(\d+)/);
+  return mo<0||!x||new Date(mo>=8?m.YR-1:m.YR,mo,+dm[1],+x[1],+x[2]).getTime()<Date.now()+1800000;
+}
 async function refreshManche(m,full){
   if(!m.code||m.final||m.busy)return;
   if(!full&&!manActive(m))return; m.busy=true; m.errs=[]; m.ts=Date.now();
-  const doFull=full||m.cyc%10===0;
+  const doFull=full||Date.now()-(m.tFull||0)>=450000; if(doFull)m.tFull=Date.now();
   // épreuves à lire : toutes, ou seulement celles qui attendent un résultat et les 4 dernières arrivées
   const aLire=()=>{
     const all=Object.values(m.EV);
     const order={}; (m.PL||[]).forEach(l=>{if(!(l.ek in order))order[l.ek]=l.order});
     all.sort((a,b)=>(order[a.id||("n:"+nz(a.label))]||0)-(order[b.id||("n:"+nz(b.label))]||0));
-    const pend=new Set((m.PL||[]).filter(l=>!lineN(m,l)).map(l=>l.ek));
+    const pend=new Set((m.PL||[]).filter(l=>!lineN(m,l)&&(!vite()||bientot(m,l))).map(l=>l.ek));   // à 10 s : pas les épreuves prévues dans plus de 30 min
     const last=all.filter(e=>e.n>0).slice(-4);
     return {all,todo:(doFull?all:all.filter(e=>pend.has(e.id||("n:"+nz(e.label)))||last.includes(e))).filter(e=>e.id)};
   };
@@ -670,6 +677,7 @@ function renderCtl(){const el=$("czm"); if(el)el.textContent=ALL?"Mode ?all=1 : 
 function initCtl(){
   const c=codes();
   $("czi").innerHTML=[1,2,3,4,5,6].map(n=>`<label>M${n}<input inputmode="numeric" data-n="${n}" value="${esc(c[n]||"")}"></label>`).join("");
+  $("czk").value=ls("club")||""; $("czk").oninput=()=>{const v=$("czk").value.trim();ls("club",v||null);czkT()}; const czkT=()=>{$("czkt").textContent="Rafraîchissement : "+RY()/1000+" s"}; czkT();
   $("czb").onclick=()=>{const p=$("czp");p.hidden=!p.hidden};
   const read=()=>{const o={};$("czi").querySelectorAll("input").forEach(i=>o[i.dataset.n]=i.value.trim());return o};
   $("czt").onclick=()=>{const o=read(),diff={};for(const k in o)if(o[k]!==CODES_DEF[k])diff[k]=o[k];ls("codes",Object.keys(diff).length?JSON.stringify(diff):null);location.reload()};
@@ -677,8 +685,8 @@ function initCtl(){
   $("czr").onclick=()=>{ls("codes",null);location.reload()};
 }
 /* ---------- version + nouveautés (ⓘ) : mettre à jour APPV et CL à chaque mise à jour ---------- */
-const APPV="1.7";
-const CL=[["1.7","Une manche finie est gardée sur le téléphone et n'est plus jamais relue."],["1.6","Site plus léger : les résultats sont lus en une seule fois et les images restent en mémoire du téléphone."],["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
+const APPV="1.8";
+const CL=[["1.8","Rafraîchissement toutes les 60 s pendant la compétition, toutes les 10 s avec le code club (roue dentée en bas de page)."],["1.7","Une manche finie est gardée sur le téléphone et n'est plus jamais relue."],["1.6","Site plus léger : les résultats sont lus en une seule fois et les images restent en mémoire du téléphone."],["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
  ["1.2","Nouveau bas de page, commun aux applis Swim Coach Coffee Club : bouton Ko-fi jaune, autres applis, Instagram."],
  ["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
  ["1.0","Classement en direct des 6 manches et classement général, boutons En direct / Saison, détail des performances par club."]];
@@ -706,8 +714,8 @@ async function boot(){
   const w=+UP.get("m")||0; if(w>=1&&w<=NM&&M[w].code){SEL=w;PICKED=true}
   render();
   const order=[]; for(let n=NM;n>=1;n--)if(M[n].code&&!M[n].final)order.push(M[n]);
-  let tick=0; setInterval(()=>{if(document.hidden)return; tick++; for(let n=1;n<=NM;n++)if(n===SEL||tick%4===0)refreshManche(M[n])},45000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()>=BLOCK)for(let n=1;n<=NM;n++)if(n===SEL&&Date.now()-(M[n].ts||0)>40000)refreshManche(M[n])});
+  setInterval(()=>{if(document.hidden)return; for(let n=1;n<=NM;n++)if(M[n].code&&Date.now()-(M[n].ts||0)>=(n===SEL?RY():180000)-500)refreshManche(M[n])},5000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()>=BLOCK)for(let n=1;n<=NM;n++)if(n===SEL&&Date.now()-(M[n].ts||0)>=Math.min(RY(),40000))refreshManche(M[n])});
   await Promise.all(order.map(m=>refreshManche(m,true)));
 }
 if(typeof window!=="undefined"&&!window.__TEST__)boot();
