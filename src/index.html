@@ -456,10 +456,10 @@ function computeM(m){
   m.res=computeManche(rows,{clubs:CFG.CLUBS,order:TG[m.n]||[],all:ALL,excl:EXCL.filter(x=>x.m===m.n)}); m.res.nbRes=rows.length;
 }
 const lastCode=()=>{let l=0;for(let n=1;n<=NM;n++)if(M[n].code)l=n;return l};
-function saveCache(m){
+function saveCache(m,fin){
   try{
     const evs=Object.values(m.EV).map(e=>({id:e.id,label:e.label,ep:e.ep,rel:!!e.rel,sx:e.sx,n:e.n,cand:e.cand||0,rows:e.rows.map(r=>[r.nom,r.an,r.club,r.pts,r.t,r.rd,r.sw?r.sw.map(x=>[x.n,x.an]):null])}));
-    ls("cache_"+m.code,JSON.stringify({v:3,ts:Date.now(),info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
+    ls("cache_"+m.code,JSON.stringify({v:3,ts:Date.now(),fin:fin?1:0,info:m.info,yr:m.YR,evs,pl:m.PL,sx:m.SXMAP}));
   }catch(e){}
 }
 function restoreCache(m){
@@ -469,7 +469,7 @@ function restoreCache(m){
     c.evs.forEach(e=>{const rk={};e.rows.forEach(r=>{rk[r[5]||""]=(rk[r[5]||""]||0)+1});
       m.EV[e.id||("n:"+nz(e.label))]={id:e.id,label:e.label,ep:e.ep,rel:e.rel,sx:e.sx,n:e.n,cand:e.cand,bad:[],t:0,rk,
       rows:e.rows.map(r=>({ep:e.ep,rel:e.rel,nom:r[0],an:r[1],sx:e.sx,club:r[2],yr:c.yr,pts:r[3],t:r[4],rd:r[5],sw:r[6]?r[6].map(x=>({n:x[0],an:x[1]})):null}))}});
-    computeM(m); m.loaded=true; m.final=Date.now()-(c.ts||0)<864e5||!Object.values(m.EV).some(e=>e.rows.some(r=>r.rel&&r.chk&&r.chk.v==="?")); return true;
+    computeM(m); m.loaded=true; m.final=!!c.fin||Date.now()-(c.ts||0)<864e5||!Object.values(m.EV).some(e=>e.rows.some(r=>r.rel&&r.chk&&r.chk.v==="?")); return true;
   }catch(e){return false}
 }
 function lineN(m,l){
@@ -492,6 +492,17 @@ function manActive(m){
     if(now>=at(ts[0]).getTime()-15*60000&&now<=at(ts[ts.length-1]).getTime()+3*3600000)return true;
   }
   return false;
+}
+/* manche finie : on la garde sur le téléphone et on ne la relit plus jamais. Complète : 3 h après sa dernière épreuve.
+   Incomplète (épreuve annulée, résultat jamais publié) : 12 h de plus. Date ou horaire illisible : jamais « finie » ici. */
+function mEnded(m){
+  const PL=m.PL||[]; if(!PL.length)return false; let fin=0;
+  for(const l of PL){
+    const dm=nz(l.grp).match(/(\d{1,2}) ([A-Z]+)/), mo=dm?MOIS.indexOf(dm[2]):-1; if(mo<0)return false;
+    const x=(l.time||"").match(/(\d+)h(\d+)/); if(!x)continue;
+    fin=Math.max(fin,new Date(mo>=8?m.YR-1:m.YR,mo,+dm[1],+x[1],+x[2]).getTime());
+  }
+  return fin>0&&Date.now()>fin+(PL.every(l=>lineN(m,l)>0)?3:15)*3600000;
 }
 async function refreshManche(m,full){
   if(!m.code||m.final||m.busy)return;
@@ -519,9 +530,10 @@ async function refreshManche(m,full){
     computeM(m);
     const evDone=all.filter(e=>e.n>0).length, linesDone=(m.PL||[]).filter(l=>lineN(m,l)>0).length;
     const cnt=m.res.nbRes;
-    if(all.length&&evDone===all.length){
-      const past=m.n<lastCode();
-      if(past||(linesDone===m.PL.length&&cnt===m.prevCount)){m.final=true;saveCache(m)}
+    const ended=!m.errs.length&&(!needSx||m.stOk)&&mEnded(m);   // jamais figée après une erreur de lecture
+    if(all.length&&(evDone===all.length||ended)){
+      const past=m.n<lastCode()||ended;
+      if(past||(linesDone===m.PL.length&&cnt===m.prevCount)){m.final=true;saveCache(m,ended)}
       m.prevCount=cnt;
     }else m.prevCount=-1;
   }catch(e){m.errs.push(e.message)}
@@ -665,8 +677,8 @@ function initCtl(){
   $("czr").onclick=()=>{ls("codes",null);location.reload()};
 }
 /* ---------- version + nouveautés (ⓘ) : mettre à jour APPV et CL à chaque mise à jour ---------- */
-const APPV="1.6";
-const CL=[["1.6","Site plus léger : les résultats sont lus en une seule fois et les images restent en mémoire du téléphone."],["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
+const APPV="1.7";
+const CL=[["1.7","Une manche finie est gardée sur le téléphone et n'est plus jamais relue."],["1.6","Site plus léger : les résultats sont lus en une seule fois et les images restent en mémoire du téléphone."],["1.5","Icônes redessinées aux couleurs du site à la place des emojis."],["1.4","Animations légères : le classement apparaît en douceur quand on change de manche, les points d'un club battent quand ils changent, boutons qui s'enfoncent au toucher. Rien ne bouge avec « Réduire les animations »."],["1.3","Alerte automatique en cas de bug et statistiques d'utilisation anonymes (aucun nom enregistré)."],["1.23","Bas de page allégé."],["1.21","Bas de page : Instagram placé en premier."],
  ["1.2","Nouveau bas de page, commun aux applis Swim Coach Coffee Club : bouton Ko-fi jaune, autres applis, Instagram."],
  ["1.1","Lien Instagram et liste des nouveautés en bas de page. Le site ne s'actualise plus que pendant les réunions (moins de requêtes, batterie préservée). Code allégé."],
  ["1.0","Classement en direct des 6 manches et classement général, boutons En direct / Saison, détail des performances par club."]];
